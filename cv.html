@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Hari Krishna Gadi — CV</title>
+<title>Hari Krishna Gadi - CV (AI Engineer (SLAM, Computer Vision &amp; Spatial AI), AI Engineer · Spatial AI &amp; SLAM)</title>
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   @page {
     size: A4;
-    margin: 14mm 16mm 12mm 16mm;
+    margin: 10mm 13mm 9.5mm 13mm;
   }
 
   :root {
@@ -28,8 +28,8 @@
 
   body {
     font-family: var(--ff);
-    font-size: 10pt;
-    line-height: 1.4;
+    font-size: 9.5pt;
+    line-height: 1.38;
     color: var(--ink);
     background: var(--white);
     -webkit-print-color-adjust: exact;
@@ -38,18 +38,17 @@
 
   a { color: var(--gold); text-decoration: none; }
 
-  /* ── SHEET (screen preview wrapper) ── */
   .sheet {
     width: 100%;
-    max-width: 178mm; /* A4 minus margins: 210 - 16 - 16 */
+    max-width: 182mm;
     margin: 0 auto;
   }
 
-  /* ── HEADER ── */
+  /* HEADER */
   .h-wrap {
     border-bottom: 2.5px solid var(--gold);
-    padding-bottom: 10px;
-    margin-bottom: 14px;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .h-row {
@@ -59,31 +58,29 @@
   }
 
   .h-name {
-    font-size: 28pt;
+    font-size: 24.5pt;
     font-weight: 300;
     letter-spacing: -0.02em;
     line-height: 1;
   }
-  .h-name strong {
-    font-weight: 800;
-  }
+  .h-name strong { font-weight: 800; }
 
   .h-title {
-    font-size: 11pt;
+    font-size: 9.8pt;
     font-weight: 600;
     color: var(--gold);
-    margin-top: 4px;
+    margin-top: 3px;
   }
 
   .h-info {
     text-align: right;
-    font-size: 8.5pt;
+    font-size: 8pt;
     color: var(--ink-3);
-    line-height: 1.6;
+    line-height: 1.46;
+    white-space: nowrap;
   }
   .h-info a { color: var(--ink-2); }
 
-  /* ── ICONS ── */
   .ico {
     display: inline-block;
     width: 1em;
@@ -92,29 +89,38 @@
     margin-right: 2px;
   }
 
-  /* ── SECTIONS ── */
-  .s { margin-bottom: 16px; }
+  /* SUMMARY */
+  .summary {
+    font-size: 8.35pt;
+    color: var(--ink-2);
+    line-height: 1.38;
+    margin-bottom: 8px;
+  }
+
+  /* SECTIONS */
+  .s { margin-bottom: 8px; }
+  .s:last-child { margin-bottom: 0; }
 
   .s-bar {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 6px;
+    margin-bottom: 4.5px;
   }
 
   .s-tag {
     font-family: var(--fm);
-    font-size: 7pt;
+    font-size: 6.8pt;
     font-weight: 700;
     color: var(--gold);
     background: var(--gold-pale);
-    padding: 2px 5px;
+    padding: 1.5px 5px;
     border-radius: 2px;
     letter-spacing: 0.08em;
   }
 
   .s-label {
-    font-size: 12pt;
+    font-size: 11pt;
     font-weight: 700;
     color: var(--ink);
   }
@@ -125,51 +131,52 @@
     background: var(--rule);
   }
 
-  /* ── PUBLICATIONS ── */
-  .p-list {
-    display: block;
+  /* PUBLICATIONS (2x2 grid) */
+  .p-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 8px;
   }
 
   .p-card {
     display: block;
-    padding: 5px 8px;
+    padding: 4.5px 7px;
     border-left: 2.5px solid var(--gold);
     background: var(--gold-bg);
     border-radius: 0 3px 3px 0;
-    margin-bottom: 4px;
   }
 
   .p-top {
     display: block;
+    line-height: 1.28;
   }
 
   .p-venue {
     font-family: var(--fm);
-    font-size: 7pt;
+    font-size: 6.8pt;
     font-weight: 700;
     color: var(--gold);
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    margin-right: 6px;
+    margin-right: 5px;
   }
 
   .p-name {
-    font-size: 9.5pt;
+    font-size: 8.5pt;
     font-weight: 600;
     color: var(--ink);
-    line-height: 1.3;
   }
 
   .p-sub {
-    font-size: 8pt;
+    font-size: 7.4pt;
     color: var(--ink-3);
-    margin-top: 1px;
+    margin-top: 2px;
   }
   .p-author {
     font-family: var(--fm);
-    font-size: 7pt;
+    font-size: 6.5pt;
     font-weight: 700;
-    padding: 1px 4px;
+    padding: 0.5px 4px;
     border-radius: 2px;
     letter-spacing: 0.03em;
   }
@@ -184,25 +191,43 @@
   }
   .p-sub a {
     font-family: var(--fm);
-    font-size: 7pt;
+    font-size: 6.5pt;
     font-weight: 600;
     color: var(--gold);
     border: 1px solid rgba(154,114,0,0.25);
-    padding: 0px 4px;
+    padding: 0px 3.5px;
     border-radius: 2px;
-    margin-left: 3px;
+    margin-left: 2px;
   }
   .p-sub .ico { margin-right: 1px; }
 
-  /* ── TWO COLUMNS (float-based for WeasyPrint page breaking) ── */
-  .two { overflow: hidden; }
-  .two-left  { float: left; width: 53%; }
-  .two-right { float: right; width: 44%; }
+  .link-pill {
+    font-family: var(--fm);
+    font-size: 6.3pt;
+    font-weight: 600;
+    color: var(--gold);
+    background: var(--gold-bg);
+    border: 1px solid rgba(154,114,0,0.3);
+    padding: 0px 4px;
+    border-radius: 2px;
+    margin-left: 3px;
+    white-space: nowrap;
+  }
 
-  /* ── TIMELINE ── */
+  /* TWO COLUMNS */
+  .two {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .two-left  { width: 57%; }
+  .two-right { width: 41%; }
+
+  /* TIMELINE */
   .tl {
     position: relative;
-    padding-left: 14px;
+    padding-left: 13px;
   }
 
   .tl::after {
@@ -217,17 +242,17 @@
 
   .t {
     position: relative;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
   .t:last-child { margin-bottom: 0; }
 
   .t::before {
     content: "";
     position: absolute;
-    left: -14px;
+    left: -13px;
     top: 4px;
-    width: 8px;
-    height: 8px;
+    width: 7.5px;
+    height: 7.5px;
     border-radius: 50%;
     border: 1.5px solid var(--gold);
     background: var(--white);
@@ -247,27 +272,27 @@
   }
 
   .t-role {
-    font-size: 11pt;
+    font-size: 9.7pt;
     font-weight: 700;
     color: var(--ink);
   }
 
   .t-when {
     font-family: var(--fm);
-    font-size: 7pt;
+    font-size: 6.8pt;
     color: var(--ink-4);
     white-space: nowrap;
     flex-shrink: 0;
   }
 
   .t-org {
-    font-size: 9pt;
+    font-size: 8.3pt;
     font-weight: 600;
     color: var(--gold);
   }
 
   .t-loc {
-    font-size: 7.5pt;
+    font-size: 7.3pt;
     color: var(--ink-4);
   }
 
@@ -277,35 +302,62 @@
   }
 
   .t-pts li {
-    font-size: 8.5pt;
+    font-size: 7.8pt;
     color: var(--ink-2);
     padding-left: 9px;
     position: relative;
-    line-height: 1.4;
-    margin-bottom: 1px;
+    line-height: 1.33;
+    margin-bottom: 1.8px;
+  }
+
+  .t-pts li strong {
+    color: var(--ink);
+    font-weight: 600;
   }
 
   .t-pts li::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 5.5px;
+    top: 5.2px;
     width: 4px;
     height: 1px;
     background: var(--gold);
   }
 
-  /* ── EDUCATION ── */
+  /* HIGHLIGHT CARDS */
+  .hi-card {
+    padding: 4.5px 7px;
+    background: var(--gold-bg);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 2px 2px 0;
+    margin-bottom: 4.5px;
+  }
+  .hi-card:last-child { margin-bottom: 0; }
+  .hi-title {
+    font-size: 8.05pt;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .hi-txt {
+    font-size: 7.4pt;
+    color: var(--ink-2);
+    line-height: 1.31;
+    margin-top: 1.5px;
+  }
+
+  /* EDUCATION */
   .e-courses {
-    font-size: 8pt;
+    font-size: 7.55pt;
     color: var(--ink-3);
-    line-height: 1.35;
-    margin-top: 2px;
+    line-height: 1.31;
+    margin-top: 1.5px;
   }
 
   .e-box {
-    margin-top: 3px;
-    padding: 3px 6px;
+    margin-top: 2.5px;
+    padding: 2.5px 6px;
     background: var(--gold-bg);
     border-left: 2px solid var(--gold);
     border-radius: 0 2px 2px 0;
@@ -313,7 +365,7 @@
 
   .e-box-tag {
     font-family: var(--fm);
-    font-size: 7pt;
+    font-size: 6.5pt;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -321,45 +373,44 @@
   }
 
   .e-box-txt {
-    font-size: 7.5pt;
+    font-size: 7.4pt;
     color: var(--ink-2);
+    line-height: 1.3;
   }
 
-  /* ── SKILLS ── */
+  /* SKILLS */
   .sk-wrap {
     display: flex;
-    flex-wrap: wrap;
-    gap: 7px 14px;
+    flex-direction: column;
+    gap: 4.5px;
   }
-
-  .sk { width: calc(50% - 7px); }
 
   .sk-cat {
     font-family: var(--fm);
-    font-size: 7pt;
+    font-size: 6.6pt;
     font-weight: 700;
     color: var(--gold);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin-bottom: 3px;
+    margin-bottom: 1.5px;
   }
 
-  .sk-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+  .sk-tags { display: flex; flex-wrap: wrap; gap: 2.5px; }
 
   .sk-t {
-    font-size: 8pt;
+    font-size: 7.25pt;
     color: var(--ink-2);
     background: var(--gold-bg);
     border: 1px solid var(--rule-lt);
-    padding: 1px 5px;
+    padding: 0.5px 4.5px;
     border-radius: 2px;
   }
 
-  /* ── LANGUAGES ── */
+  /* LANGUAGES */
   .l-row {
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 10px;
   }
 
   .l-item {
@@ -369,315 +420,202 @@
   }
 
   .l-name {
-    font-size: 9.5pt;
+    font-size: 8.4pt;
     font-weight: 600;
     color: var(--ink);
   }
 
   .l-lvl {
     font-family: var(--fm);
-    font-size: 7.5pt;
+    font-size: 6.8pt;
     color: var(--ink-4);
   }
 
-  .l-dots { display: flex; gap: 2px; }
+  .l-dots { display: flex; gap: 2px; margin-left: auto; }
 
   .l-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--rule);
   }
   .l-dot.f { background: var(--gold); }
 
-  /* ── SCREEN CHROME ── */
   @media screen {
     html { background: #e8e8e8; }
-    body { padding: 20mm 16mm 70px 16mm; }
+    body { padding: 16mm 14mm 40px 14mm; }
     .sheet {
-      max-width: 178mm;
-      padding: 14mm 16mm;
+      max-width: 182mm;
+      padding: 12mm 14mm;
       background: #fff;
       box-shadow: 0 4px 30px rgba(0,0,0,0.12);
     }
   }
 
-  .bar {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    height: 56px;
-    background: #111;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    z-index: 999;
-    font-family: var(--ff);
-  }
-  .bar a { font-size: 13px; color: #777; }
-  .bar a:hover { color: var(--gold); }
-  .bar span { font-size: 13px; color: #555; }
-
   @media print {
-    .bar { display: none !important; }
     body { padding: 0; }
     html { background: #fff; }
-    .sheet { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+    .sheet { box-shadow: none; margin: 0; padding: 0; max-width: none; zoom: 0.95; }
   }
 </style>
 </head>
 <body>
-
 <div class="sheet" id="cv">
-
-  <!-- HEADER -->
   <div class="h-wrap">
     <div class="h-row">
       <div>
         <div class="h-name">Hari Krishna <strong>Gadi</strong></div>
-        <div class="h-title">PhD Researcher — Huawei Technologies, Munich</div>
+        <div class="h-title">AI Engineer | SLAM, Computer Vision &amp; Spatial AI</div>
       </div>
       <div class="h-info">
         <img class="ico" src="icons/tw-mail.svg" alt=""> <a href="mailto:harikrishna.gadi@tum.de">harikrishna.gadi@tum.de</a><br>
-        <img class="ico" src="icons/tw-phone.svg" alt=""> +49 151 2975 2881<br>
-        <img class="ico" src="icons/tw-linkedin.svg" alt=""> <a href="https://www.linkedin.com/in/hari-krishna-gadi-b75567138/">linkedin.com/in/hari-krishna-gadi</a><br>
-        <img class="ico" src="icons/tw-globe.svg" alt=""> <a href="https://harikrishnagadi.github.io">harikrishnagadi.github.io</a><br>
+        <img class="ico" src="icons/tw-phone.svg" alt=""> +49 178 7311286<br>
+        <img class="ico" src="icons/tw-linkedin.svg" alt=""> <a href="https://www.linkedin.com/in/hari-krishna-gadi-b75567138/">linkedin.com/in/hari-krishna-gadi-b75567138</a><br>
+        <img class="ico" src="icons/tw-link.svg" alt=""> <a href="https://github.com/harikrishnagadi">github.com/harikrishnagadi</a> · <img class="ico" src="icons/tw-globe.svg" alt=""> <a href="https://harikrishnagadi.github.io">harikrishnagadi.github.io</a><br>
         <img class="ico" src="icons/tw-location.svg" alt=""> Munich, Germany
       </div>
     </div>
   </div>
 
-  <!-- SUMMARY -->
-  <div style="font-size: 9pt; color: var(--ink-2); line-height: 1.45; margin-bottom: 12px; padding: 6px 0;">
-    AI Researcher at Huawei Technologies with first-author publications at ICLR and SIGSPATIAL. Building deep learning systems spanning computer vision, hyperbolic representation learning, and LLM evaluation.
-  </div>
+  <div class="summary">AI Engineer, Founding ML Engineer &amp; PhD Researcher (TU Munich; previously Industrial PhD at Huawei Munich Research Centre) building production <strong>AI, LLM &amp; Agentic systems</strong> with deep specialist expertise in <strong>SLAM, Computer Vision &amp; Spatial AI</strong>. First-author at <strong>ICLR 2026</strong> &amp; <strong>SIGSPATIAL 2024</strong>; co-author at <strong>EMNLP 2025</strong>; 2× City of Munich Innovation Award finalist.</div>
 
-  <!-- PUBLICATIONS -->
   <div class="s">
-    <div class="s-bar">
-      <span class="s-tag">01</span>
-      <span class="s-label">Publications</span>
-      <span class="s-rule"></span>
-    </div>
-    <div class="p-list">
+    <div class="s-bar"><span class="s-tag">01</span><span class="s-label">Publications</span><span class="s-rule"></span></div>
+    <div class="p-grid">
       <div class="p-card">
-        <div class="p-top">
-          <span class="p-venue">ICLR 2026</span>
-          <span class="p-name">HierLoc: Image-Based Geolocation Trained in Hyperbolic Space</span>
-        </div>
-        <div class="p-sub"><span class="p-author p-author-first">First Author</span> · Rio de Janeiro, Brazil · <a href="https://harikrishnagadi.github.io/iclr-website/"><img class="ico" src="icons/tw-globe.svg" alt="">Site</a> <a href="https://arxiv.org/abs/2601.23064"><img class="ico" src="icons/tw-paper.svg" alt="">arXiv</a></div>
+        <div class="p-top"><span class="p-venue">ICLR 2026</span><span class="p-name">HierLoc: Image-Based Geolocation Trained in Hyperbolic Space</span></div>
+        <div class="p-sub"><span class="p-author p-author-first">First Author</span> · Rio de Janeiro · <a href="https://harikrishnagadi.github.io/iclr-website/"><img class="ico" src="icons/tw-globe.svg" alt="">Site</a><a href="https://arxiv.org/abs/2601.23064"><img class="ico" src="icons/tw-paper.svg" alt="">arXiv</a></div>
       </div>
       <div class="p-card">
-        <div class="p-top">
-          <span class="p-venue">SIGSPATIAL '24</span>
-          <span class="p-name">Road Networks Matching Using Embeddings</span>
-        </div>
-        <div class="p-sub"><span class="p-author p-author-first">First Author</span> · Atlanta, USA · <a href="https://dl.acm.org/doi/epdf/10.1145/3687123.3698283"><img class="ico" src="icons/tw-paper.svg" alt="">ACM</a></div>
+        <div class="p-top"><span class="p-venue">EMNLP 2025</span><span class="p-name">Turnback: Evaluation of GeoSpatial Cognition of Current LLMs</span></div>
+        <div class="p-sub"><span class="p-author p-author-co">Co-Author</span> · Suzhou · <a href="https://arxiv.org/abs/2509.18173"><img class="ico" src="icons/tw-paper.svg" alt="">arXiv</a></div>
       </div>
       <div class="p-card">
-        <div class="p-top">
-          <span class="p-venue">EMNLP 2025</span>
-          <span class="p-name">Turnback: Evaluation of GeoSpatial Cognition of Current LLMs</span>
-        </div>
-        <div class="p-sub"><span class="p-author p-author-co">Co-Author</span> · Suzhou, China · <a href="https://arxiv.org/abs/2509.18173"><img class="ico" src="icons/tw-paper.svg" alt="">arXiv</a></div>
+        <div class="p-top"><span class="p-venue">SIGSPATIAL '24</span><span class="p-name">Road Networks Matching Using Embeddings</span></div>
+        <div class="p-sub"><span class="p-author p-author-first">First Author</span> · Atlanta · <a href="https://dl.acm.org/doi/epdf/10.1145/3687123.3698283"><img class="ico" src="icons/tw-paper.svg" alt="">ACM</a></div>
       </div>
       <div class="p-card">
-        <div class="p-top">
-          <span class="p-venue">IBPSA 2021</span>
-          <span class="p-name">Occupant Behaviour Prediction Using Deep Learning and a Variety of Data Sources</span>
-        </div>
-        <div class="p-sub"><span class="p-author p-author-co">Co-Author</span> · Bruges, Belgium · <a href="https://publications.ibpsa.org/conference/paper/?id=bs2021_30345"><img class="ico" src="icons/tw-paper.svg" alt="">IBPSA</a></div>
+        <div class="p-top"><span class="p-venue">IBPSA 2021</span><span class="p-name">Occupant Behaviour Prediction Using Deep Learning &amp; Multi-Sensor Data</span></div>
+        <div class="p-sub"><span class="p-author p-author-co">Co-Author</span> · Bruges · <a href="https://publications.ibpsa.org/conference/paper/?id=bs2021_30345"><img class="ico" src="icons/tw-paper.svg" alt="">IBPSA</a></div>
       </div>
     </div>
   </div>
 
-  <!-- TWO COLUMNS -->
   <div class="two">
-
-    <!-- LEFT — EXPERIENCE -->
     <div class="two-left">
       <div class="s">
-        <div class="s-bar">
-          <span class="s-tag">02</span>
-          <span class="s-label">Experience</span>
-          <span class="s-rule"></span>
-        </div>
+        <div class="s-bar"><span class="s-tag">02</span><span class="s-label">Research &amp; Engineering Experience</span><span class="s-rule"></span></div>
         <div class="tl">
           <div class="t">
-            <div class="t-row">
-              <span class="t-role">PhD Researcher</span>
-              <span class="t-when">Dec 2022 — Present</span>
-            </div>
-            <div class="t-org">Huawei Technologies Ltd</div>
-            <div class="t-loc">Munich, Germany</div>
+            <div class="t-row"><span class="t-role">Founding ML Engineer</span><span class="t-when">Aug 2026 – Present</span></div>
+            <div class="t-org">studio vaai. <span class="t-loc">· Munich, Germany</span></div>
             <ul class="t-pts">
-              <li>First-author papers at ICLR'26 and SIGSPATIAL'24</li>
-              <li>Co-authored LLM geospatial benchmark (EMNLP'25)</li>
-              <li>GPU cluster administration with private networking</li>
-              <li>Rust-based PostgreSQL extension for geospatial ops</li>
-              <li>Proactive AI agents for multi-device assistance <a href="https://harikrishnagadi.github.io/pagents.html" style="font-family:var(--fm);font-size:7pt;font-weight:600;color:var(--gold);border:1px solid rgba(154,114,0,0.25);padding:0px 4px;border-radius:2px;">Demo</a></li>
+              <li>Architected and shipped production <strong>AI, 3D Computer Vision &amp; multimodal agent pipelines</strong> (Python/PyTorch) end to end, from model adaptation to deployment</li>
+              <li>Built deterministic regression suites, quantitative failure diagnostics, and automated MLOps quality checks for live pipelines</li>
             </ul>
           </div>
           <div class="t">
-            <div class="t-row">
-              <span class="t-role">Research Intern / Thesis</span>
-              <span class="t-when">Jan — Jul 2022</span>
-            </div>
+            <div class="t-row"><span class="t-role">PhD Researcher</span><span class="t-when">Dec 2022 – Present</span></div>
+            <div class="t-org">Technische Universität München (TUM) <span class="t-loc">· Munich, Germany</span></div>
+            <ul class="t-pts">
+              <li><strong>Visual-Inertial SLAM (FlexVIO):</strong> <a class="link-pill" href="https://github.com/harikrishnagadi/lamaria-vio">GitHub</a><a class="link-pill" href="https://lamaria.ethz.ch/leaderboard">Benchmark</a> Built a C++17 visual-inertial localization &amp; mapping system for Aria glasses (stereo feature tracking, dual-IMU preintegration, SE(3) optimization, low-light weighting)</li>
+              <li><strong>Doctoral Research (ICLR'26, EMNLP'25, SIGSPATIAL'24):</strong> Geometric representation learning, global visual localization (HierLoc), LLM reasoning (Turnback), and map matching (jointly with Huawei Munich through Jul 2026)</li>
+            </ul>
+          </div>
+          <div class="t">
+            <div class="t-row"><span class="t-role">Industrial PhD</span><span class="t-when">Dec 2022 – Jul 2026</span></div>
+            <div class="t-org">Huawei Technologies, Munich Research Centre <span class="t-loc">· Munich, Germany</span></div>
+            <ul class="t-pts">
+              <li><strong>Computer Vision &amp; Spatial AI (ICLR'26, SIGSPATIAL'24):</strong> First-author hyperbolic visual localization over <strong>4.9M images</strong> (HierLoc) and high-precision spatial graph matching</li>
+              <li><strong>Agentic AI &amp; 3D Prototypes (PAgents, CartoWorld):</strong> <a class="link-pill" href="https://harikrishnagadi.github.io/pagents.html">PAgents</a><a class="link-pill" href="https://github.com/harikrishnagadi/cartoworld">CartoWorld</a> Built a real-time LLM agent loop (<em>Sense → Reason → Tool → Act</em>) and 3D scene understanding pipelines</li>
+              <li><strong>Systems, Edge AI &amp; GPU Infrastructure:</strong> Built a <strong>Rust PostgreSQL extension</strong>, INT8/W4A16 quantized LLM/DiT kernels (<strong>1.6×–3.1×</strong> speedup), and operated NVIDIA GPU clusters (L40S, RTX 5090/4090, Linux, Docker)</li>
+            </ul>
+          </div>
+          <div class="t">
+            <div class="t-row"><span class="t-role">Research Intern / Master's Thesis</span><span class="t-when">Jan – Dec 2022</span></div>
             <div class="t-org">Huawei Technologies, Munich Research Centre</div>
-            <ul class="t-pts">
-              <li>Evaluated SOTA road network conflation methods</li>
-              <li>Compared traditional vs. optimisation-based approaches</li>
-            </ul>
+            <ul class="t-pts"><li>Benchmarked classical and optimization-based entity matching algorithms with reproducible evaluation suites (M.Sc. Thesis grade 1.7)</li></ul>
           </div>
           <div class="t">
-            <div class="t-row">
-              <span class="t-role">Student Research Assistant</span>
-              <span class="t-when">Jan 2020 — Jun 2022</span>
-            </div>
-            <div class="t-org">TU Munich — Energy Efficient Design</div>
-            <ul class="t-pts">
-              <li>ML models for occupant behaviour prediction</li>
-              <li>CityGML LOD2 Rhino plugin (Python)</li>
-              <li>3D point cloud processing (CloudCompare, FME)</li>
-            </ul>
+            <div class="t-row"><span class="t-role">Student Research Assistant</span><span class="t-when">Feb 2020 – Dec 2022</span></div>
+            <div class="t-org">TU Munich · Energy Efficient Design</div>
+            <ul class="t-pts"><li>Developed deep-learning time-series models on multi-source sensor data (IBPSA'21) and Python automation tooling</li></ul>
           </div>
           <div class="t">
-            <div class="t-row">
-              <span class="t-role">GIS Data Analyst & Developer</span>
-              <span class="t-when">Dec 2018 — Sep 2019</span>
-            </div>
-            <div class="t-org">StanPlus Technologies</div>
-            <div class="t-loc">Hyderabad, India</div>
-            <ul class="t-pts">
-              <li>Full-stack GIS web app (JS, Node, PostGIS, GDAL)</li>
-            </ul>
-          </div>
-          <div class="t">
-            <div class="t-row">
-              <span class="t-role">React Native & GIS Developer</span>
-              <span class="t-when">May — Jun 2018</span>
-            </div>
-            <div class="t-org">AP Space Application Centre</div>
-            <div class="t-loc">Vijayawada, India</div>
-            <ul class="t-pts">
-              <li>Android GIS app (React Native) + backend (Node, PostGIS)</li>
-            </ul>
+            <div class="t-row"><span class="t-role">Software &amp; GIS Developer (Internships)</span><span class="t-when">2018 – 2019</span></div>
+            <div class="t-org">StanPlus Technologies · AP Space Applications Centre, India</div>
+            <ul class="t-pts"><li>Shipped full-stack web/mobile applications, backend APIs, and spatial databases (Python, Node.js, React Native, PostgreSQL/PostGIS)</li></ul>
           </div>
         </div>
-
-        <!-- LANGUAGES (below experience) -->
-        <div class="s" style="margin-top: 10px;">
-          <div class="s-bar">
-            <span class="s-tag">05</span>
-            <span class="s-label">Languages</span>
-            <span class="s-rule"></span>
-          </div>
-          <div class="l-row">
-            <div class="l-item">
-              <span class="l-name">Telugu</span><span class="l-lvl">Native</span>
-              <div class="l-dots"><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div></div>
-            </div>
-            <div class="l-item">
-              <span class="l-name">Hindi</span><span class="l-lvl">Native</span>
-              <div class="l-dots"><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div></div>
-            </div>
-            <div class="l-item">
-              <span class="l-name">English</span><span class="l-lvl">C1</span>
-              <div class="l-dots"><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot"></div></div>
-            </div>
-            <div class="l-item">
-              <span class="l-name">German</span><span class="l-lvl">B2</span>
-              <div class="l-dots"><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot"></div><div class="l-dot"></div></div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
 
-    <!-- RIGHT — EDUCATION, SKILLS -->
     <div class="two-right">
-
       <div class="s">
-        <div class="s-bar">
-          <span class="s-tag">03</span>
-          <span class="s-label">Education</span>
-          <span class="s-rule"></span>
+        <div class="s-bar"><span class="s-tag">03</span><span class="s-label">Spatial AI &amp; Recognition</span><span class="s-rule"></span></div>
+        <div class="hi-card">
+          <div class="hi-title">FlexVIO · Visual-Inertial SLAM <a class="link-pill" href="https://github.com/harikrishnagadi/lamaria-vio">GitHub</a><a class="link-pill" href="https://lamaria.ethz.ch/leaderboard">Benchmark</a></div>
+          <div class="hi-txt">Modern <strong>C++17</strong> visual-inertial SLAM pipeline for egocentric Aria glasses: stereo feature tracking, dual-IMU preintegration, Lie-group (SE(3)) optimization, and ATE/RPE evaluation.</div>
         </div>
+        <div class="hi-card">
+          <div class="hi-title">2× Finalist &amp; Prize, Munich Innovation Award <a class="link-pill" href="https://www.munich-business.eu/dam/jcr:92977774-86cc-4ec3-b695-4d042342a882/260721_KI-Beirat-Daten+Wissen_mit_KI_bereitstellen_Innovationswettbewerb2026_Onepager.pdf">2023 &amp; 2026</a></div>
+          <div class="hi-txt">City of Munich Runner-Up (live German pitch): <strong>2026 (KI-Beirat)</strong> grounded RAG/MCP platform; <strong>2023</strong> AI/AR/NeRF spatial city app.</div>
+        </div>
+      </div>
+      <div class="s">
+        <div class="s-bar"><span class="s-tag">04</span><span class="s-label">Education</span><span class="s-rule"></span></div>
         <div class="tl">
           <div class="t">
-            <div class="t-row">
-              <span class="t-role">M.Sc. Geodesy & Geoinformation</span>
-              <span class="t-when">2019 — 2022</span>
-            </div>
+            <div class="t-row"><span class="t-role">PhD (ongoing)</span><span class="t-when">2022 – Present</span></div>
             <div class="t-org">Technische Universität München</div>
-            <div class="e-courses">Deep CNNs · Kalman Filter · Optimisation · GNSS · Signal Analysis · Image Processing · ML · Photogrammetry</div>
-            <div class="e-box">
-              <div class="e-box-tag">Thesis</div>
-              <div class="e-box-txt">Road Network Conflation: State-of-the-Art Methods Evaluation</div>
-            </div>
+            <div class="e-box"><div class="e-box-tag">Research</div><div class="e-box-txt">Visual-Inertial SLAM · 3D Computer Vision · Spatial &amp; Agentic AI</div></div>
           </div>
           <div class="t">
-            <div class="t-row">
-              <span class="t-role">B.Tech. Geoinformatics</span>
-              <span class="t-when">2015 — 2019</span>
-            </div>
+            <div class="t-row"><span class="t-role">M.Sc. Geodesy &amp; Geoinformation</span><span class="t-when">2019 – 2022</span></div>
+            <div class="t-org">Technische Universität München <span class="t-loc">· Grade 2.2</span></div>
+            <div class="e-courses">Deep CNNs · Machine Learning · Optimization · Signal Analysis · Image Processing</div>
+          </div>
+          <div class="t">
+            <div class="t-row"><span class="t-role">B.Tech. Geoinformatics</span><span class="t-when">2015 – 2019</span></div>
             <div class="t-org">Andhra University</div>
-            <div class="e-courses">GIS · Remote Sensing · ML · AI · Web Dev · DBMS · Cartography · Java · C++ · Python</div>
-            <div class="e-box">
-              <div class="e-box-tag">Project</div>
-              <div class="e-box-txt">Real-time traffic analysis via YOLO transfer learning</div>
-            </div>
+            <div class="e-courses">ML · AI · DBMS · Web Development · Python · C++ · Java</div>
           </div>
         </div>
       </div>
-
       <div class="s">
-        <div class="s-bar">
-          <span class="s-tag">04</span>
-          <span class="s-label">Skills</span>
-          <span class="s-rule"></span>
-        </div>
+        <div class="s-bar"><span class="s-tag">05</span><span class="s-label">Skills</span><span class="s-rule"></span></div>
         <div class="sk-wrap">
-          <div class="sk">
-            <div class="sk-cat">Programming</div>
+          <div>
+            <div class="sk-cat">SLAM, CV &amp; Spatial AI</div>
             <div class="sk-tags">
-              <span class="sk-t">Python</span><span class="sk-t">C++</span><span class="sk-t">Rust</span><span class="sk-t">JavaScript</span><span class="sk-t">SQL</span><span class="sk-t">AI Programming</span>
+              <span class="sk-t">Visual-Inertial SLAM</span><span class="sk-t">3D Computer Vision</span><span class="sk-t">Sensor Fusion</span><span class="sk-t">Lie Groups SE(3)</span><span class="sk-t">Point Clouds &amp; 3D</span><span class="sk-t">Visual Localization</span>
             </div>
           </div>
-          <div class="sk">
-            <div class="sk-cat">ML & Research</div>
+          <div>
+            <div class="sk-cat">AI, LLMs &amp; Production ML</div>
             <div class="sk-tags">
-              <span class="sk-t">Agentic AI</span><span class="sk-t">Deep Learning</span><span class="sk-t">Computer Vision</span><span class="sk-t">Multimodal</span><span class="sk-t">LLMs</span><span class="sk-t">Proactive Agents</span>
+              <span class="sk-t">PyTorch</span><span class="sk-t">Agentic AI &amp; RAG</span><span class="sk-t">MCP &amp; Tool Calling</span><span class="sk-t">LLM Evaluation</span><span class="sk-t">MLOps &amp; Eval</span><span class="sk-t">INT8 / Edge AI</span>
             </div>
           </div>
-          <div class="sk">
-            <div class="sk-cat">Infrastructure</div>
+          <div>
+            <div class="sk-cat">Systems &amp; Infrastructure</div>
             <div class="sk-tags">
-              <span class="sk-t">Docker</span><span class="sk-t">Linux</span><span class="sk-t">GPU Clusters</span><span class="sk-t">PostgreSQL</span><span class="sk-t">MLOps</span><span class="sk-t">System Architecture</span>
-            </div>
-          </div>
-          <div class="sk">
-            <div class="sk-cat">Geospatial</div>
-            <div class="sk-tags">
-              <span class="sk-t">GIS</span><span class="sk-t">GDAL</span><span class="sk-t">GNSS</span><span class="sk-t">Point Clouds</span><span class="sk-t">Remote Sensing</span>
+              <span class="sk-t">Python</span><span class="sk-t">Modern C++17</span><span class="sk-t">Rust</span><span class="sk-t">PostgreSQL / PostGIS</span><span class="sk-t">Docker / Linux</span><span class="sk-t">NVIDIA GPU Clusters</span>
             </div>
           </div>
         </div>
       </div>
-
+      <div class="s">
+        <div class="s-bar"><span class="s-tag">06</span><span class="s-label">Languages</span><span class="s-rule"></span></div>
+        <div class="l-row">
+          <div class="l-item"><span class="l-name">English</span><span class="l-lvl">C1</span><div class="l-dots"><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot"></div></div></div>
+          <div class="l-item"><span class="l-name">German</span><span class="l-lvl">B2</span><div class="l-dots"><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot"></div><div class="l-dot"></div></div></div>
+          <div class="l-item"><span class="l-name">Hindi</span><span class="l-lvl">Native</span><div class="l-dots"><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div></div></div>
+          <div class="l-item"><span class="l-name">Telugu</span><span class="l-lvl">Native</span><div class="l-dots"><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div><div class="l-dot f"></div></div></div>
+        </div>
+      </div>
     </div>
   </div>
-
-
 </div>
-
-<!-- TOOLBAR -->
-<div class="bar" id="toolbar">
-  <a href="index.html">← Back to website</a>
-  <span>Preview</span>
-  <a href="Hari_Krishna_Gadi_CV.pdf" download style="font-family:var(--ff);font-size:13px;font-weight:600;color:#fff;background:var(--gold);border:none;padding:9px 30px;border-radius:6px;text-decoration:none;">Download PDF</a>
-</div>
-
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hari Krishna Gadi — PhD Researcher</title>
+<title>Hari Krishna Gadi — AI Engineer &amp; PhD Researcher</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -281,6 +281,8 @@ section { padding: 4.5rem 0; }
   font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;
 }
 .pub-meta strong { color: var(--text-secondary); font-weight: 500; }
+
+.pub-links { display: flex; gap: 0.45rem; flex-shrink: 0; }
 
 .pub-link {
   font-family: var(--mono); font-size: 0.65rem; font-weight: 500;
@@ -628,14 +630,16 @@ footer {
   .pub-venue { font-size: 5pt; padding: 0.5pt 2pt; }
   .pub-title { font-size: 6.5pt; line-height: 1.2; }
   .pub-meta { font-size: 5.5pt; margin-top: 0; }
-  .pub-link {
+  .pub-links { display: flex; gap: 0.45rem; flex-shrink: 0; }
+
+.pub-link {
     font-size: 5pt; padding: 0.5pt 2.5pt;
     color: #a07800; text-decoration: underline;
   }
 
   /* Projects — no videos, compact cards with links */
   .proj-video-wrap { display: none !important; }
-  .proj-grid { grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 3pt; }
+  .proj-grid { grid-template-columns: repeat(3, 1fr); gap: 3pt; }
   .proj-card {
     padding: 3pt; border: 0.3pt solid #ddd;
     border-radius: 1pt; page-break-inside: avoid;
@@ -723,19 +727,23 @@ footer {
         <div class="hero-photo-wrap">
           <img src="hari_cv.jpg" alt="Hari Krishna Gadi" class="hero-photo">
         </div>
-        <div class="hero-overline">PhD Researcher</div>
+        <div class="hero-overline">AI Engineer &middot; SLAM, Computer Vision &amp; Spatial AI</div>
         <h1 class="hero-name">Hari Krishna<br><em>Gadi</em></h1>
         <p class="hero-desc">
-          AI Researcher at Huawei Technologies with first-author publications at ICLR and SIGSPATIAL. Building deep learning systems spanning computer vision, hyperbolic representation learning, and LLM evaluation.
+          Founding ML Engineer &amp; PhD Researcher at TU Munich (previously Industrial PhD at Huawei Munich Research Centre) with first-author publications at ICLR 2026 and ACM SIGSPATIAL 2024. Building production AI systems across Visual-Inertial SLAM, 3D Computer Vision, Spatial AI, and Agentic workflows.
         </p>
         <div class="hero-contacts">
           <a href="mailto:harikrishna.gadi@tum.de" class="hc-item">
             <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             harikrishna.gadi@tum.de
           </a>
-          <a href="tel:+4915129752881" class="hc-item">
+          <a href="tel:+491787311286" class="hc-item">
             <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0122 16.92z"/></svg>
-            +49 151 2975 2881
+            +49 178 7311286
+          </a>
+          <a href="https://github.com/harikrishnagadi" target="_blank" class="hc-item">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            GitHub
           </a>
           <a href="https://www.linkedin.com/in/hari-krishna-gadi-b75567138/" target="_blank" class="hc-item">
             <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
@@ -798,23 +806,26 @@ footer {
         <div class="pub-title">HierLoc: Image-Based Geolocation Trained in Hyperbolic Space</div>
         <div class="pub-meta"><strong>First Author</strong> &middot; Full paper, Rio de Janeiro</div>
       </div>
-      <a href="https://arxiv.org/abs/2601.23064" target="_blank" class="pub-link">arXiv</a>
-    </div>
-    <div class="pub-row reveal">
-      <span class="pub-venue">SIGSPATIAL '24</span>
-      <div class="pub-info">
-        <div class="pub-title">Road Networks Matching Using Embeddings</div>
-        <div class="pub-meta"><strong>First Author</strong> &middot; SOTA results, Atlanta, USA</div>
+      <div class="pub-links">
+        <a href="https://harikrishnagadi.github.io/iclr-website/" target="_blank" class="pub-link">Site</a>
+        <a href="https://arxiv.org/abs/2601.23064" target="_blank" class="pub-link">arXiv</a>
       </div>
-      <a href="https://dl.acm.org/doi/epdf/10.1145/3687123.3698283" target="_blank" class="pub-link">ACM</a>
     </div>
     <div class="pub-row reveal">
       <span class="pub-venue">EMNLP '25</span>
       <div class="pub-info">
         <div class="pub-title">Turnback: Evaluation of GeoSpatial Cognition of Current LLMs</div>
-        <div class="pub-meta"><strong>Co-Author</strong></div>
+        <div class="pub-meta"><strong>Co-Author</strong> &middot; Suzhou</div>
       </div>
       <a href="https://arxiv.org/abs/2509.18173" target="_blank" class="pub-link">arXiv</a>
+    </div>
+    <div class="pub-row reveal">
+      <span class="pub-venue">SIGSPATIAL '24</span>
+      <div class="pub-info">
+        <div class="pub-title">Road Networks Matching Using Embeddings</div>
+        <div class="pub-meta"><strong>First Author</strong> &middot; Full paper, Atlanta, USA</div>
+      </div>
+      <a href="https://dl.acm.org/doi/epdf/10.1145/3687123.3698283" target="_blank" class="pub-link">ACM</a>
     </div>
     <div class="pub-row reveal">
       <span class="pub-venue">IBPSA '21</span>
@@ -930,6 +941,75 @@ footer {
           </a>
         </div>
       </div>
+      <div class="proj-card reveal">
+        <div class="proj-label">Visual-Inertial SLAM &middot; C++17</div>
+        <div class="proj-name">FlexVIO</div>
+        <div class="proj-desc">Real-time C++17 visual-inertial SLAM pipeline for egocentric Aria smart glasses combining stereo feature tracking, dual-IMU preintegration, Lie-group (SE(3)) sliding-window optimization, and adaptive low-light weighting.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">C++17</span>
+          <span class="proj-tag">Visual-Inertial SLAM</span>
+          <span class="proj-tag">Sensor Fusion</span>
+          <span class="proj-tag">SE(3)</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/harikrishnagadi/lamaria-vio" target="_blank" class="proj-link">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            GitHub
+          </a>
+          <a href="https://lamaria.ethz.ch/leaderboard" target="_blank" class="proj-link">
+            <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            Benchmark
+          </a>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-label">Award &middot; Munich Innovation Award 2023 &amp; 2026</div>
+        <div class="proj-name">KI-Beirat</div>
+        <div class="proj-desc">Grounded RAG and MCP decision-support workbench over municipal records with strict source attribution. 2&times; Finalist &amp; Recognition Prize winner at the City of Munich Innovation Award (2026 KI-Beirat; 2023 AI/AR/NeRF city app).</div>
+        <div class="proj-tags">
+          <span class="proj-tag">RAG &amp; MCP</span>
+          <span class="proj-tag">LLMs</span>
+          <span class="proj-tag">City of Munich</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://www.munich-business.eu/dam/jcr:92977774-86cc-4ec3-b695-4d042342a882/260721_KI-Beirat-Daten+Wissen_mit_KI_bereitstellen_Innovationswettbewerb2026_Onepager.pdf" target="_blank" class="proj-link">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            One-Pager
+          </a>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-label">Spatial AI &middot; 3D Vision</div>
+        <div class="proj-name">CartoWorld</div>
+        <div class="proj-desc">Modular 3D scene understanding and spatial mapping pipeline combining camera geometry, learned visual representations, and reproducible quantitative evaluation harnesses.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Spatial AI</span>
+          <span class="proj-tag">3D Vision</span>
+          <span class="proj-tag">PyTorch</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/harikrishnagadi/cartoworld" target="_blank" class="proj-link">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-label">Edge AI &middot; Quantization</div>
+        <div class="proj-name">Weight-Compiled DiT</div>
+        <div class="proj-desc">INT8 and W4A16 weight quantization with custom C, Metal, and AMX kernels for 4B&ndash;9.3B models (Qwen3, FLUX.2), delivering 1.6&times;&ndash;3.1&times; speedups and 3.6&times; memory savings on edge hardware.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">INT8 / W4A16</span>
+          <span class="proj-tag">Metal / AMX</span>
+          <span class="proj-tag">Edge AI</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/harikrishnagadi/weight-compiled-dit" target="_blank" class="proj-link">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -943,49 +1023,75 @@ footer {
 
     <div class="exp-item reveal">
       <div>
-        <div class="exp-when">Dec 2022 — Present</div>
+        <div class="exp-when">Aug 2026 &mdash; Present</div>
+        <div class="exp-where">Munich, Germany</div>
+      </div>
+      <div>
+        <div class="exp-role">Founding ML Engineer</div>
+        <div class="exp-org">studio vaai.</div>
+        <ul class="exp-details">
+          <li>Architected and shipped production AI, 3D Computer Vision, and multimodal agent pipelines (Python/PyTorch) from model adaptation through deployment</li>
+          <li>Built deterministic regression suites, quantitative failure diagnostics, and automated MLOps quality checks for live pipelines</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div>
+        <div class="exp-when">Dec 2022 &mdash; Present</div>
         <div class="exp-where">Munich, Germany</div>
       </div>
       <div>
         <div class="exp-role">PhD Researcher</div>
-        <div class="exp-org">Huawei Technologies Ltd</div>
+        <div class="exp-org">Technische Universit&auml;t M&uuml;nchen (TUM)</div>
         <ul class="exp-details">
-          <li>First-author papers at ICLR'26 (hyperbolic geolocation) and SIGSPATIAL'24 (road network matching)</li>
-          <li>Co-authored LLM geospatial evaluation benchmark at EMNLP'25</li>
-          <li>GPU cluster setup and administration with private networking</li>
-          <li>Rust development of PostgreSQL extension for geospatial workloads</li>
-          <li>Designed proactive AI agents for multi-device personal assistance</li>
+          <li>Built FlexVIO, a C++17 visual-inertial SLAM pipeline for Aria smart glasses with stereo tracking, dual-IMU preintegration, SE(3) optimization, and low-light weighting</li>
+          <li>Doctoral research in geometric representation learning, global visual localization (ICLR'26), LLM spatial reasoning (EMNLP'25), and road network matching (SIGSPATIAL'24), conducted jointly with Huawei Munich through Jul 2026</li>
         </ul>
       </div>
     </div>
 
     <div class="exp-item reveal">
       <div>
-        <div class="exp-when">Jan 2022 — Jul 2022</div>
+        <div class="exp-when">Dec 2022 &mdash; Jul 2026</div>
         <div class="exp-where">Munich, Germany</div>
       </div>
       <div>
-        <div class="exp-role">Research Intern / Thesis</div>
+        <div class="exp-role">Industrial PhD</div>
         <div class="exp-org">Huawei Technologies, Munich Research Centre</div>
         <ul class="exp-details">
-          <li>Evaluated state-of-the-art road network conflation methods</li>
-          <li>Compared traditional and optimisation-based data conflation approaches</li>
+          <li>First-author papers at ICLR'26 (HierLoc, hyperbolic geolocation over 4.9M images) and ACM SIGSPATIAL'24 (road network matching), plus co-authored LLM geospatial evaluation at EMNLP'25</li>
+          <li>Designed PAgents, a real-time multi-device agentic AI architecture (Sense &rarr; Reason &rarr; Tool &rarr; Act), alongside 3D spatial prototypes (CartoWorld)</li>
+          <li>Built a Rust PostgreSQL extension for spatial/SQL workloads, INT8/W4A16 quantized inference kernels (1.6&times;&ndash;3.1&times; speedup), and operated shared NVIDIA GPU clusters (L40S, RTX 5090/4090, Linux, Docker)</li>
         </ul>
       </div>
     </div>
 
     <div class="exp-item reveal">
       <div>
-        <div class="exp-when">Jan 2020 — Jun 2022</div>
+        <div class="exp-when">Jan 2022 &mdash; Dec 2022</div>
+        <div class="exp-where">Munich, Germany</div>
+      </div>
+      <div>
+        <div class="exp-role">Research Intern / Master's Thesis</div>
+        <div class="exp-org">Huawei Technologies, Munich Research Centre</div>
+        <ul class="exp-details">
+          <li>Benchmarked classical and optimization-based road network conflation and entity matching approaches with reproducible evaluation suites (M.Sc. Thesis grade 1.7)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div>
+        <div class="exp-when">Feb 2020 &mdash; Dec 2022</div>
         <div class="exp-where">Munich, Germany</div>
       </div>
       <div>
         <div class="exp-role">Student Research Assistant</div>
-        <div class="exp-org">TU Munich — Institute of Energy Efficient and Sustainable Design</div>
+        <div class="exp-org">TU Munich &mdash; Institute of Energy Efficient and Sustainable Design</div>
         <ul class="exp-details">
-          <li>ML models for occupant behaviour prediction in buildings</li>
-          <li>CityGML LOD2 Rhino plugin development in Python</li>
-          <li>3D point cloud processing (CloudCompare, FME)</li>
+          <li>Deep-learning time-series models for occupant behaviour prediction on multi-sensor building data (IBPSA'21)</li>
+          <li>CityGML LOD2 Rhino plugin development in Python and 3D point cloud processing (CloudCompare, FME)</li>
         </ul>
       </div>
     </div>
@@ -1028,10 +1134,22 @@ footer {
     </div>
 
     <div class="edu-row reveal">
-      <div class="edu-period">Sep 2019 — Jul 2022</div>
+      <div class="edu-period">Dec 2022 &mdash; Present</div>
       <div>
-        <div class="edu-degree">M.Sc. Geodesy & Geoinformation</div>
-        <div class="edu-school">Technische Universitat Munchen</div>
+        <div class="edu-degree">PhD (ongoing)</div>
+        <div class="edu-school">Technische Universit&auml;t M&uuml;nchen (TUM)</div>
+        <div class="edu-thesis-block">
+          <div class="edu-thesis-label">Research Focus</div>
+          <div class="edu-thesis-text">Visual-Inertial SLAM &middot; 3D Computer Vision &middot; Geometric Representation Learning &middot; Spatial &amp; Agentic AI</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-row reveal">
+      <div class="edu-period">Sep 2019 &mdash; Jul 2022</div>
+      <div>
+        <div class="edu-degree">M.Sc. Geodesy &amp; Geoinformation</div>
+        <div class="edu-school">Technische Universit&auml;t M&uuml;nchen (TUM)</div>
         <div class="edu-courses">
           Deep CNNs &middot; Kalman Filter &middot; Optimisation Theory &middot; GNSS &middot;
           Signal Analysis &middot; Image Processing &middot; Machine Learning &middot; Photogrammetry
@@ -1069,48 +1187,47 @@ footer {
     </div>
     <div class="skills-layout reveal">
       <div class="sk-group">
-        <div class="sk-label">Programming</div>
+        <div class="sk-label">SLAM, CV &amp; Spatial AI</div>
+        <div class="sk-list">
+          <div class="sk-item">Visual-Inertial SLAM</div>
+          <div class="sk-item">3D Computer Vision</div>
+          <div class="sk-item">Sensor Fusion &amp; SE(3)</div>
+          <div class="sk-item">Visual Localization</div>
+          <div class="sk-item">Hyperbolic ML</div>
+          <div class="sk-item">Point Clouds &amp; 3D</div>
+          <div class="sk-item">OpenCV / Eigen</div>
+        </div>
+      </div>
+      <div class="sk-group">
+        <div class="sk-label">AI, LLMs &amp; Production ML</div>
+        <div class="sk-list">
+          <div class="sk-item">PyTorch</div>
+          <div class="sk-item">Agentic AI &amp; RAG</div>
+          <div class="sk-item">MCP &amp; Tool Calling</div>
+          <div class="sk-item">LLM Evaluation</div>
+          <div class="sk-item">MLOps &amp; Eval Suites</div>
+          <div class="sk-item">INT8 / W4A16 Edge AI</div>
+        </div>
+      </div>
+      <div class="sk-group">
+        <div class="sk-label">Languages &amp; Systems</div>
         <div class="sk-list">
           <div class="sk-item">Python</div>
-          <div class="sk-item">C++</div>
+          <div class="sk-item">Modern C++17</div>
           <div class="sk-item">Rust</div>
-          <div class="sk-item">JavaScript</div>
-          <div class="sk-item">SQL</div>
-          <div class="sk-item">Java</div>
-          <div class="sk-item">AI Programming</div>
+          <div class="sk-item">SQL / PostGIS</div>
+          <div class="sk-item">TypeScript / Node.js</div>
+          <div class="sk-item">CUDA / Metal / AMX</div>
         </div>
       </div>
       <div class="sk-group">
-        <div class="sk-label">ML & Research</div>
+        <div class="sk-label">Infrastructure &amp; Geo</div>
         <div class="sk-list">
-          <div class="sk-item">Agentic AI</div>
-          <div class="sk-item">Deep Learning</div>
-          <div class="sk-item">Computer Vision</div>
-          <div class="sk-item">Hyperbolic ML</div>
-          <div class="sk-item">Multimodal</div>
-          <div class="sk-item">Proactive Agents</div>
-        </div>
-      </div>
-      <div class="sk-group">
-        <div class="sk-label">Infrastructure</div>
-        <div class="sk-list">
-          <div class="sk-item">Docker</div>
-          <div class="sk-item">Linux</div>
-          <div class="sk-item">GPU Clusters</div>
-          <div class="sk-item">PostgreSQL / PostGIS</div>
-          <div class="sk-item">Node.js</div>
-          <div class="sk-item">MLOps</div>
+          <div class="sk-item">NVIDIA GPU Clusters</div>
+          <div class="sk-item">Docker &amp; Linux</div>
+          <div class="sk-item">PostgreSQL Extensions</div>
           <div class="sk-item">System Architecture</div>
-        </div>
-      </div>
-      <div class="sk-group">
-        <div class="sk-label">Geospatial</div>
-        <div class="sk-list">
-          <div class="sk-item">GIS / QGIS / ArcGIS</div>
-          <div class="sk-item">GDAL</div>
-          <div class="sk-item">Remote Sensing</div>
-          <div class="sk-item">GNSS</div>
-          <div class="sk-item">Point Clouds</div>
+          <div class="sk-item">GIS / GDAL / GNSS</div>
         </div>
       </div>
     </div>
