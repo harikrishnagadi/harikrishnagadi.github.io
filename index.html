@@ -25,13 +25,14 @@
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 
 body {
   font-family: var(--sans);
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -556,23 +557,41 @@ footer {
 }
 .reveal.vis { opacity: 1; transform: none; }
 
+.hero-left, .hero-right, .pub-info, .proj-card, .exp-item > div, .edu-row > div { min-width: 0; }
+
 /* ── Responsive ── */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .hero-right { order: -1; }
   .exp-item, .edu-row { grid-template-columns: 1fr; gap: 0.5rem; }
   .skills-layout { grid-template-columns: 1fr 1fr; }
+  .parallax-section { transform: none !important; }
 }
 
 @media (max-width: 600px) {
+  nav { padding: 0 1.15rem; }
   nav .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; background: rgba(15,17,21,0.97); flex-direction: column; padding: 1.5rem; gap: 1rem; border-bottom: 1px solid var(--border); }
   nav .nav-links.open { display: flex; }
   .nav-toggle { display: block; }
-  .hero-contacts { grid-template-columns: 1fr; }
-  .proj-grid { grid-template-columns: 1fr; }
+  .container { padding: 0 1.15rem; }
+  .hero { min-height: auto; padding: 5.25rem 0 2.5rem; }
+  .hero-photo-wrap { width: 96px; height: 96px; }
+  .hero-overline { font-size: 0.58rem; letter-spacing: 0.12em; line-height: 1.5; gap: 0.5rem; }
+  .hero-overline::before { width: 1.1rem; flex-shrink: 0; }
+  .hero-name { font-size: clamp(2.4rem, 10vw, 3.2rem); }
+  .hero-desc { font-size: 0.94rem; max-width: 100%; margin-bottom: 1.5rem; }
+  .hero-contacts { grid-template-columns: 1fr; gap: 0.55rem; }
+  .pub-row { grid-template-columns: 1fr; gap: 0.45rem; }
+  .pub-row:hover { margin: 0; padding-left: 0; padding-right: 0; }
+  .pub-venue { justify-self: start; }
+  .pub-links { justify-self: start; margin-top: 0.2rem; }
+  .pub-link { justify-self: start; }
+  .proj-grid { grid-template-columns: minmax(0, 1fr); }
+  .proj-card { padding: 1.15rem; }
   .skills-layout { grid-template-columns: 1fr; }
   .hero-reel { display: none; }
-  section { padding: 3rem 0; }
+  .dl-btn { bottom: 1rem; right: 1rem; padding: 0.6rem 0.95rem; font-size: 0.62rem; }
+  section { padding: 2.75rem 0; }
 }
 
 /* ═══════════════════════════════════════════════
