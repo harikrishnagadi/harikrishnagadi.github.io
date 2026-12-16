@@ -388,6 +388,21 @@ section { padding: 4.5rem 0; }
 
 .play-btn svg { width: 20px; height: 20px; fill: var(--bg); margin-left: 2px; }
 
+/* ── Project Media (Images & Charts) ── */
+.proj-media-wrap {
+  display: block; position: relative; border-radius: 6px; overflow: hidden;
+  margin-bottom: 1rem; aspect-ratio: 16/9;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.proj-media-wrap.light-frame { background: #fafbfd; }
+.proj-media-wrap.dark-frame { background: #0e1117; }
+.proj-media-wrap img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.35s ease, opacity 0.3s ease; opacity: 0.92;
+}
+.proj-media-wrap.contain img { object-fit: contain; padding: 0.25rem; }
+.proj-media-wrap:hover img { transform: scale(1.03); opacity: 1; }
+
 /* ── Experience ── */
 .exp-item {
   display: grid; grid-template-columns: 180px 1fr;
@@ -638,7 +653,7 @@ footer {
   }
 
   /* Projects — no videos, compact cards with links */
-  .proj-video-wrap { display: none !important; }
+  .proj-video-wrap, .proj-media-wrap { display: none !important; }
   .proj-grid { grid-template-columns: repeat(3, 1fr); gap: 3pt; }
   .proj-card {
     padding: 3pt; border: 0.3pt solid #ddd;
@@ -780,12 +795,20 @@ footer {
                   <span class="reel-title">Proactive Caller Assistant</span>
                 </div>
               </div>
+              <div class="reel-slide">
+                <video src="media/cartoworld_demo.mp4" poster="media/cartoworld_poster.jpg" muted loop playsinline preload="metadata"></video>
+                <div class="reel-caption">
+                  <span class="reel-tag">Spatial AI &middot; CartoWorld</span>
+                  <span class="reel-title">3D OSM Grounded Counterfactual Video Rollouts</span>
+                </div>
+              </div>
             </div>
           </div>
           <div class="reel-dots">
             <button class="reel-dot active" data-idx="0"></button>
             <button class="reel-dot" data-idx="1"></button>
             <button class="reel-dot" data-idx="2"></button>
+            <button class="reel-dot" data-idx="3"></button>
           </div>
           <div class="reel-label">Research Demos</div>
         </div>
@@ -942,6 +965,9 @@ footer {
         </div>
       </div>
       <div class="proj-card reveal">
+        <a href="media/flexvio_trajectory.jpg" target="_blank" class="proj-media-wrap dark-frame" title="Open full FlexVIO trajectory plot">
+          <img src="media/flexvio_trajectory.jpg" alt="FlexVIO 3D point cloud and trajectory comparison against ground truth (0.47 m ATE)" loading="lazy">
+        </a>
         <div class="proj-label">Visual-Inertial SLAM &middot; C++17</div>
         <div class="proj-name">FlexVIO</div>
         <div class="proj-desc">Real-time C++17 visual-inertial SLAM pipeline for egocentric Aria smart glasses combining stereo feature tracking, dual-IMU preintegration, Lie-group (SE(3)) sliding-window optimization, and adaptive low-light weighting.</div>
@@ -963,6 +989,9 @@ footer {
         </div>
       </div>
       <div class="proj-card reveal">
+        <a href="https://www.munich-business.eu/dam/jcr:92977774-86cc-4ec3-b695-4d042342a882/260721_KI-Beirat-Daten+Wissen_mit_KI_bereitstellen_Innovationswettbewerb2026_Onepager.pdf" target="_blank" class="proj-media-wrap dark-frame" title="Open KI-Beirat Munich Innovation Award One-Pager">
+          <img src="media/kibeirat_preview.jpg" alt="KI-Beirat multi-model council architecture for City of Munich Innovation Award 2026" loading="lazy">
+        </a>
         <div class="proj-label">Award &middot; Munich Innovation Award 2023 &amp; 2026</div>
         <div class="proj-name">KI-Beirat</div>
         <div class="proj-desc">Grounded RAG and MCP decision-support workbench over municipal records with strict source attribution. 2&times; Finalist &amp; Recognition Prize winner at the City of Munich Innovation Award (2026 KI-Beirat; 2023 AI/AR/NeRF city app).</div>
@@ -979,12 +1008,17 @@ footer {
         </div>
       </div>
       <div class="proj-card reveal">
-        <div class="proj-label">Spatial AI &middot; 3D Vision</div>
+        <div class="proj-video-wrap" onclick="toggleVideo(this)">
+          <video src="media/cartoworld_demo.mp4" poster="media/cartoworld_poster.jpg" muted loop playsinline preload="metadata"></video>
+          <div class="play-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div></div>
+        </div>
+        <div class="proj-label">Spatial AI &middot; World Models</div>
         <div class="proj-name">CartoWorld</div>
-        <div class="proj-desc">Modular 3D scene understanding and spatial mapping pipeline combining camera geometry, learned visual representations, and reproducible quantitative evaluation harnesses.</div>
+        <div class="proj-desc">Cartographic dual-memory grounding for real-world video simulation (Wan2.1-VACE + ZeroRICE + 3D OSM/LoD2), enabling counterfactual camera control and geometrically consistent rollouts.</div>
         <div class="proj-tags">
           <span class="proj-tag">Spatial AI</span>
-          <span class="proj-tag">3D Vision</span>
+          <span class="proj-tag">World Models</span>
+          <span class="proj-tag">3D OSM / LoD2</span>
           <span class="proj-tag">PyTorch</span>
         </div>
         <div class="proj-links">
@@ -995,6 +1029,9 @@ footer {
         </div>
       </div>
       <div class="proj-card reveal">
+        <a href="media/weight_compiled_dit_pareto.jpg" target="_blank" class="proj-media-wrap contain dark-frame" title="Open full Weight-Compiled DiT Pareto chart">
+          <img src="media/weight_compiled_dit_pareto.jpg" alt="Weight-Compiled DiT speed-quality Pareto frontiers for FLUX.2-klein-4B and Ideogram 4.6 dev" loading="lazy">
+        </a>
         <div class="proj-label">Edge AI &middot; Quantization</div>
         <div class="proj-name">Weight-Compiled DiT</div>
         <div class="proj-desc">INT8 and W4A16 weight quantization with custom C, Metal, and AMX kernels for 4B&ndash;9.3B models (Qwen3, FLUX.2), delivering 1.6&times;&ndash;3.1&times; speedups and 3.6&times; memory savings on edge hardware.</div>
