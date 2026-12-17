@@ -3,1848 +3,1098 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Hari Krishna Gadi — AI Engineer &amp; PhD Researcher at TU Munich specializing in Visual-Inertial SLAM, 3D Computer Vision, Spatial AI, Edge Inference, and Agentic Systems.">
-<title>Hari Krishna Gadi — AI Engineer · SLAM, Computer Vision &amp; Spatial AI</title>
+<meta name="description" content="Hari Krishna Gadi — AI Engineer and PhD Researcher at TU Munich working on Visual-Inertial SLAM, 3D Computer Vision, Spatial AI, Edge Inference, and Agentic Systems.">
+<title>Hari Krishna Gadi — AI Engineer &amp; PhD Researcher</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #06090f;
-  --bg-elevated: rgba(13, 18, 30, 0.72);
-  --bg-card: rgba(16, 22, 36, 0.66);
-  --bg-card-hover: rgba(22, 30, 48, 0.84);
-  --accent: #f0c640;
-  --accent-dim: rgba(240, 198, 64, 0.12);
-  --accent-glow: rgba(240, 198, 64, 0.08);
-  --cyan: #5eead4;
-  --cyan-dim: rgba(94, 234, 212, 0.12);
-  --blue: #60a5fa;
-  --text: #eef2f9;
-  --text-secondary: #adb8cc;
-  --text-muted: #76849e;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.15);
-  --border-accent: rgba(240, 198, 64, 0.30);
-  --border-cyan: rgba(94, 234, 212, 0.28);
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-  --mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  --bg: #0c0d10;
+  --surface: #13151a;
+  --surface-hover: #191c23;
+  --ink: #eceef2;
+  --ink-2: #9ba3b2;
+  --ink-3: #71798a;
+  --accent: #d8b55c;
+  --accent-soft: rgba(216, 181, 92, 0.14);
+  --rule: rgba(236, 238, 242, 0.09);
+  --rule-strong: rgba(236, 238, 242, 0.18);
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --max-w: 980px;
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: hidden; color-scheme: dark; }
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  overflow-x: hidden;
+}
 
 body {
   font-family: var(--sans);
   background: var(--bg);
-  color: var(--text);
-  line-height: 1.65;
+  color: var(--ink);
   font-size: 16px;
-  overflow-x: hidden;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-/* Subtle radial atmosphere behind canvas */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 50% at 15% 10%, rgba(240, 198, 64, 0.06), transparent 65%),
-    radial-gradient(55% 50% at 85% 20%, rgba(94, 234, 212, 0.06), transparent 65%),
-    radial-gradient(50% 45% at 50% 85%, rgba(96, 165, 250, 0.05), transparent 70%);
+::selection {
+  background: rgba(216, 181, 92, 0.25);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 .skip-link {
-  position: absolute; top: -60px; left: 16px; z-index: 999;
-  background: var(--accent); color: #06090f; padding: 0.6rem 1rem;
-  font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+  position: absolute; top: -60px; left: 16px; z-index: 200;
+  background: var(--accent); color: var(--bg);
+  padding: 0.55rem 0.9rem; font-size: 0.875rem; font-weight: 600;
   border-radius: 6px; text-decoration: none;
 }
 .skip-link:focus { top: 16px; }
 
-/* ── Three.js Spatial Canvas ── */
-#spatial-canvas {
-  position: fixed; inset: 0; z-index: 0;
-  pointer-events: none;
+/* ── Header ── */
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(12, 13, 16, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
 }
 
-/* ── Glass Navigation ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+.nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
   height: 64px;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 clamp(1.25rem, 4vw, 3rem);
-  background: rgba(6, 9, 15, 0.72);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom: 1px solid var(--border);
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
 }
 
-.nav-brand {
-  display: flex; align-items: center; gap: 0.65rem;
+.site-name {
+  font-family: var(--serif);
+  font-size: 1.15rem; font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
   text-decoration: none;
 }
 
-.nav-mark {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 34px; height: 34px; border-radius: 9px;
-  background: linear-gradient(135deg, rgba(240, 198, 64, 0.2), rgba(94, 234, 212, 0.12));
-  border: 1px solid var(--border-accent);
-  font-family: var(--display); font-size: 0.85rem; font-weight: 700;
-  color: var(--accent); letter-spacing: -0.02em;
-}
-
-.nav-brand-text {
-  font-family: var(--display); font-size: 0.95rem; font-weight: 600;
-  color: var(--text); letter-spacing: -0.01em;
-}
-
-.nav-right {
-  display: flex; align-items: center; gap: 1.5rem;
-}
-
 .nav-links {
-  display: flex; align-items: center; gap: 0.35rem; list-style: none;
+  display: flex; align-items: center; gap: 1.75rem;
+  list-style: none;
 }
 
 .nav-links a {
-  font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
-  text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--text-secondary); text-decoration: none;
-  padding: 0.5rem 0.75rem; border-radius: 8px;
-  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+  font-size: 0.875rem; font-weight: 400;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
 }
 
-.nav-links a:hover, .nav-links a.active {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.nav-links a.active { color: var(--accent); }
-
-.nav-cta {
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  text-decoration: none; color: #06090f;
-  background: var(--accent);
-  padding: 0.52rem 0.95rem; border-radius: 8px;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
-  box-shadow: 0 2px 18px rgba(240, 198, 64, 0.24);
-}
-.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 26px rgba(240, 198, 64, 0.36); }
-.nav-cta svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+.nav-links a:hover, .nav-links a.active { color: var(--ink); }
+.nav-links a.nav-cv { color: var(--accent); font-weight: 500; }
+.nav-links a.nav-cv:hover { opacity: 0.82; }
 
 .nav-toggle {
-  display: none; align-items: center; justify-content: center;
-  width: 44px; height: 44px; border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+  display: none;
+  width: 44px; height: 44px;
+  align-items: center; justify-content: center;
+  background: transparent; border: none; color: var(--ink);
   cursor: pointer; touch-action: manipulation;
 }
-.nav-toggle span {
-  display: block; width: 20px; height: 1.5px; background: var(--text);
-  margin: 4px auto; transition: 0.25s var(--ease);
+.nav-toggle svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.75; }
+
+/* ── Page Container ── */
+main {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
 }
 
-/* ── Main Container & Sections ── */
-main.container {
-  position: relative; z-index: 1;
-  max-width: 1240px; margin: 0 auto;
-  padding: 0 clamp(1.25rem, 4vw, 3rem);
+section {
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--rule);
 }
 
-section { padding: 4.75rem 0; }
-
-/* ── Section Header ── */
-.sh {
-  display: flex; align-items: center; gap: 1rem;
-  margin-bottom: 2.25rem;
+/* ── Intro / Hero ── */
+.intro {
+  border-top: none;
+  padding: clamp(4rem, 9vw, 6.5rem) 0 4.5rem;
 }
 
-.sh-num {
-  font-family: var(--mono); font-size: 0.68rem; font-weight: 600;
-  color: var(--accent); letter-spacing: 0.14em;
-  background: var(--accent-dim); padding: 0.28rem 0.65rem;
-  border-radius: 6px; border: 1px solid var(--border-accent);
-  font-variant-numeric: tabular-nums;
+.intro-top {
+  display: flex; align-items: center; gap: 1.25rem;
+  margin-bottom: 2rem;
 }
 
-.sh-title {
-  font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 1.95rem);
-  color: var(--text); font-weight: 700; letter-spacing: -0.025em;
+.portrait {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  border: 1px solid var(--rule-strong);
 }
 
-.sh-line {
-  flex: 1; height: 1px;
-  background: linear-gradient(90deg, var(--border-strong), transparent);
+.intro-meta {
+  display: flex; flex-direction: column; gap: 0.15rem;
 }
 
-/* ── Glass Surface with Gaze-Hover Spotlight ── */
-.glass {
-  position: relative;
-  background: var(--bg-card);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 12px 36px rgba(0, 0, 0, 0.35);
-  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), background 0.25s var(--ease);
+.intro-role {
+  font-size: 0.95rem; font-weight: 500; color: var(--ink);
 }
 
-.glass::before {
-  content: '';
-  position: absolute; inset: 0; border-radius: inherit;
-  pointer-events: none; opacity: 0;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(240, 198, 64, 0.09), transparent 65%);
-  transition: opacity 0.3s var(--ease);
+.intro-loc {
+  font-size: 0.875rem; color: var(--ink-3);
 }
 
-.glass:hover::before { opacity: 1; }
-.glass:hover { border-color: var(--border-accent); }
-
-/* ── Hero Section ── */
-.hero {
-  min-height: min(100dvh, 920px);
-  display: flex; align-items: center;
-  padding-top: 96px; padding-bottom: 3.5rem;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.12fr);
-  gap: clamp(2rem, 4.5vw, 4rem);
-  align-items: center;
-  width: 100%;
-}
-
-.hero-id {
-  display: flex; align-items: center; gap: 1rem;
-  margin-bottom: 1.4rem;
-}
-
-.hero-photo-wrap {
-  width: 72px; height: 72px; border-radius: 50%; overflow: hidden;
-  flex-shrink: 0; position: relative;
-  border: 2px solid var(--border-accent);
-  box-shadow: 0 0 28px rgba(240, 198, 64, 0.18);
-}
-
-.hero-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-.hero-pill {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.35rem 0.8rem; border-radius: 999px;
-  background: rgba(94, 234, 212, 0.08);
-  border: 1px solid var(--border-cyan);
-  font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
-  color: var(--cyan); letter-spacing: 0.06em;
-}
-
-.hero-pill-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 10px var(--cyan);
-}
-
-.hero-overline {
-  font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
-  letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 0.65rem;
-}
-
-.hero-name {
-  font-family: var(--display);
-  font-size: clamp(2.65rem, 5.2vw, 4.35rem);
-  line-height: 1.03; font-weight: 700; letter-spacing: -0.04em;
-  color: var(--text); margin-bottom: 1.15rem;
-}
-
-.hero-name span {
-  background: linear-gradient(110deg, var(--accent) 0%, #ffe694 55%, var(--cyan) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-
-.hero-desc {
-  font-size: 1.02rem; color: var(--text-secondary);
-  max-width: 540px; margin-bottom: 1.65rem; line-height: 1.7;
+.intro h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5.5vw, 3.85rem);
   font-weight: 400;
-}
-
-/* Key Impact Metrics Strip */
-.hero-metrics {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.65rem; margin-bottom: 1.75rem;
-}
-
-.metric-chip {
-  padding: 0.7rem 0.75rem;
-  border-radius: 11px;
-  background: rgba(16, 22, 36, 0.65);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-}
-
-.metric-val {
-  font-family: var(--display); font-size: 1.15rem; font-weight: 700;
-  color: var(--text); line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-}
-
-.metric-val.gold { color: var(--accent); }
-.metric-val.cyan { color: var(--cyan); }
-
-.metric-lbl {
-  font-family: var(--mono); font-size: 0.62rem; font-weight: 500;
-  color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em;
-  margin-top: 0.2rem;
-}
-
-/* Primary Actions */
-.hero-actions {
-  display: flex; flex-wrap: wrap; gap: 0.75rem;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: 18ch;
   margin-bottom: 1.5rem;
 }
 
-.btn-primary, .btn-secondary {
+.intro-lead {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 62ch;
+  margin-bottom: 2.25rem;
+}
+
+.intro-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem;
+}
+
+.btn-cv {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  min-height: 44px; padding: 0.65rem 1.25rem;
-  border-radius: 10px; text-decoration: none; cursor: pointer;
-  font-family: var(--mono); font-size: 0.75rem; font-weight: 600;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  background: var(--accent);
+  color: #0c0d10;
+  font-size: 0.875rem; font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
   touch-action: manipulation;
 }
+.btn-cv:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-cv svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
 
-.btn-primary {
-  background: var(--accent); color: #06090f; border: 1px solid transparent;
-  box-shadow: 0 4px 24px rgba(240, 198, 64, 0.26);
-}
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(240, 198, 64, 0.38); }
-
-.btn-secondary {
-  background: rgba(255, 255, 255, 0.04); color: var(--text);
-  border: 1px solid var(--border-strong);
-  backdrop-filter: blur(12px);
-}
-.btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-
-.btn-primary svg, .btn-secondary svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
-
-.hero-contacts {
-  display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
+.contact-links {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.35rem;
 }
 
-.hc-item {
-  display: inline-flex; align-items: center; gap: 0.45rem;
+.contact-links a {
+  display: inline-flex; align-items: center;
   min-height: 36px;
-  font-size: 0.84rem; color: var(--text-secondary);
-  text-decoration: none; transition: color 0.2s var(--ease);
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
-.hc-item:hover { color: var(--accent); }
-.hc-item svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7; flex-shrink: 0; }
-
-/* ── Hero Showcase Reel ── */
-.hero-reel {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border-accent);
-  background: rgba(10, 14, 24, 0.86);
-  backdrop-filter: blur(20px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 24px 64px rgba(0, 0, 0, 0.55),
-    0 0 80px rgba(240, 198, 64, 0.08);
+.contact-links a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
 }
 
-.reel-topbar {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0.72rem 1rem;
-  background: rgba(14, 19, 32, 0.9);
-  border-bottom: 1px solid var(--border);
+/* ── Section Heading ── */
+.section-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 2.5rem;
 }
 
-.reel-topbar-left {
-  display: flex; align-items: center; gap: 0.55rem;
-  font-family: var(--mono); font-size: 0.66rem; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.2;
 }
 
-.reel-live-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 10px var(--accent);
-}
-
-.reel-controls {
-  display: flex; align-items: center; gap: 0.4rem;
-}
-
-.reel-nav-btn {
-  width: 30px; height: 30px; border-radius: 7px;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
-  color: var(--text-secondary); cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
-}
-.reel-nav-btn:hover { color: var(--accent); border-color: var(--border-accent); background: var(--accent-dim); }
-.reel-nav-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
-
-.reel-viewport {
-  position: relative; overflow: hidden;
-  aspect-ratio: 16 / 9;
-  background: #080b12;
-}
-
-.reel-caption {
-  padding: 0.85rem 1rem;
-  background: rgba(11, 16, 28, 0.94);
-  border-top: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-}
-
-.reel-slide {
-  position: absolute; inset: 0;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.65s var(--ease);
-}
-
-.reel-caption-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 0.85rem 1rem;
-  background: rgba(11, 16, 28, 0.94);
-  border-top: 1px solid var(--border);
-}
-
-.reel-slide.active { opacity: 1; pointer-events: auto; }
-
-.reel-slide video {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-}
-
-.reel-tag {
-  display: block;
-  font-family: var(--mono); font-size: 0.62rem; font-weight: 600;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--cyan); margin-bottom: 0.15rem;
-}
-
-.reel-title {
-  font-family: var(--display); font-size: 0.95rem; font-weight: 600;
-  color: var(--text); letter-spacing: -0.01em;
-}
-
-.reel-jump {
-  flex-shrink: 0;
-  font-family: var(--mono); font-size: 0.66rem; font-weight: 600;
-  color: var(--accent); text-decoration: none;
-  padding: 0.35rem 0.65rem; border-radius: 6px;
-  background: rgba(6, 9, 15, 0.72); border: 1px solid var(--border-accent);
-  transition: background 0.2s, color 0.2s;
-}
-.reel-jump:hover { background: var(--accent); color: #06090f; }
-
-.reel-dots {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  background: rgba(12, 16, 28, 0.92);
-  border-top: 1px solid var(--border);
-}
-
-.reel-dot {
-  position: relative; height: 4px; border-radius: 99px;
-  background: rgba(255, 255, 255, 0.12); border: none; cursor: pointer;
-  overflow: hidden; padding: 0;
-}
-
-.reel-dot::after {
-  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--cyan));
-  border-radius: 99px;
-}
-
-.reel-dot.active.ticking::after {
-  width: 100%;
-  transition: width 6s linear;
-}
-
-.reel-dot.active:not(.ticking)::after { width: 100%; }
-
-/* ── Filter Tabs for Projects ── */
-.proj-toolbar {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 1rem; margin-bottom: 1.75rem;
-}
-
-.filter-pills {
-  display: flex; flex-wrap: wrap; gap: 0.5rem;
+/* ── Filter Tabs (Quiet text tabs, not pills) ── */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem;
 }
 
 .filter-btn {
-  min-height: 40px; padding: 0.45rem 0.95rem;
-  border-radius: 999px; cursor: pointer;
-  font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.04); color: var(--text-secondary);
-  border: 1px solid var(--border);
-  transition: all 0.2s var(--ease);
+  background: none; border: none; cursor: pointer;
+  padding: 0.4rem 0;
+  font-family: var(--sans); font-size: 0.875rem; font-weight: 400;
+  color: var(--ink-3);
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
   touch-action: manipulation;
 }
-.filter-btn:hover { color: var(--text); border-color: var(--border-strong); }
+.filter-btn:hover { color: var(--ink-2); }
 .filter-btn.active {
-  background: var(--accent-dim); color: var(--accent);
-  border-color: var(--border-accent);
-  box-shadow: 0 0 20px rgba(240, 198, 64, 0.12);
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom-color: var(--accent);
 }
 
-.proj-hint {
-  font-family: var(--mono); font-size: 0.68rem; color: var(--text-muted);
-}
-
-/* ── Bento Project Grid ── */
-.proj-grid {
+/* ── Work Gallery (Clean frameless media + editorial copy) ── */
+.work-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.15rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.5rem 2.25rem;
 }
 
-.proj-card {
-  grid-column: span 4;
+.work-item {
   display: flex; flex-direction: column;
-  padding: 1.25rem;
-  overflow: hidden;
 }
 
-.proj-card.featured { grid-column: span 6; }
-.proj-card.hidden { display: none; }
+.work-item.wide {
+  grid-column: 1 / -1;
+}
 
-.proj-card:hover { transform: translateY(-4px); background: var(--bg-card-hover); }
+.work-item.hidden { display: none; }
 
-.proj-media {
-  position: relative; border-radius: 11px; overflow: hidden;
-  margin-bottom: 1.1rem; aspect-ratio: 16 / 9;
-  background: #080b12;
-  border: 1px solid var(--border);
+.media-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  margin-bottom: 1.1rem;
   cursor: pointer;
 }
 
-.proj-media video {
-  width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: transform 0.45s var(--ease);
+.media-frame video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.proj-card:hover .proj-media video { transform: scale(1.02); }
-
-.media-badge {
-  position: absolute; top: 0.65rem; left: 0.65rem; z-index: 2;
-  display: inline-flex; align-items: center; gap: 0.35rem;
-  padding: 0.24rem 0.55rem; border-radius: 6px;
-  background: rgba(6, 9, 15, 0.78);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  font-family: var(--mono); font-size: 0.6rem; font-weight: 600;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--cyan);
-  opacity: 0; transition: opacity 0.25s var(--ease);
-  pointer-events: none;
-}
-
-.proj-media:hover .media-badge { opacity: 1; }
-
-.media-badge.gold { color: var(--accent); border-color: var(--border-accent); }
-
-.media-toggle {
-  position: absolute; bottom: 0.65rem; right: 0.65rem; z-index: 2;
+.media-control {
+  position: absolute; bottom: 0.75rem; right: 0.75rem;
   width: 34px; height: 34px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(6, 9, 15, 0.75); border: 1px solid rgba(255, 255, 255, 0.16);
-  color: var(--text); backdrop-filter: blur(8px);
-  transition: background 0.2s, color 0.2s, transform 0.2s;
+  background: rgba(12, 13, 16, 0.72);
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.2s var(--ease), background 0.2s var(--ease);
   pointer-events: none;
 }
 
-.proj-media:hover .media-toggle {
-  background: var(--accent); color: #06090f; transform: scale(1.06);
-}
-.media-toggle svg { width: 14px; height: 14px; fill: currentColor; }
-
-.proj-label {
-  font-family: var(--mono); font-size: 0.66rem; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 0.4rem;
+.media-frame:hover .media-control,
+.media-frame.is-paused .media-control,
+.media-frame:focus-visible .media-control {
+  opacity: 1;
 }
 
-.proj-name {
-  font-family: var(--display); font-size: 1.25rem; font-weight: 700;
-  letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.5rem;
+.media-control svg { width: 13px; height: 13px; fill: currentColor; }
+
+.work-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.45rem;
 }
 
-.proj-desc {
-  font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;
-  margin-bottom: 1rem; flex: 1;
+.work-title {
+  font-family: var(--serif);
+  font-size: 1.35rem; font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  line-height: 1.25;
 }
 
-.proj-stat-strip {
-  display: flex; flex-wrap: wrap; gap: 0.45rem;
-  margin-bottom: 0.95rem;
+.work-sub {
+  font-size: 0.84rem;
+  color: var(--ink-3);
 }
 
-.stat-pill {
-  font-family: var(--mono); font-size: 0.66rem; font-weight: 600;
-  padding: 0.24rem 0.55rem; border-radius: 6px;
-  background: rgba(94, 234, 212, 0.08);
-  border: 1px solid rgba(94, 234, 212, 0.22);
-  color: var(--cyan); font-variant-numeric: tabular-nums;
+.work-desc {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  line-height: 1.65;
+  max-width: 62ch;
+  margin-bottom: 0.85rem;
 }
 
-.proj-tags {
-  display: flex; flex-wrap: wrap; gap: 0.4rem;
-  margin-bottom: 1.05rem;
+.work-links {
+  display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem;
+  font-size: 0.875rem;
 }
 
-.proj-tag {
-  font-family: var(--mono); font-size: 0.64rem; font-weight: 500;
-  padding: 0.24rem 0.55rem; border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
+.work-links a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: border-color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+.work-links a:hover { border-bottom-color: var(--accent); }
+
+/* Secondary text-only research items below video gallery */
+.work-minor-list {
+  margin-top: 3rem;
+  border-top: 1px solid var(--rule);
 }
 
-.proj-links {
-  display: flex; flex-wrap: wrap; gap: 0.85rem;
-  padding-top: 0.8rem; border-top: 1px solid var(--border);
+.work-minor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 2rem;
+  align-items: baseline;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.work-minor.hidden { display: none; }
+
+.work-minor h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem; font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
 }
 
-.proj-link {
-  font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
-  color: var(--accent); text-decoration: none;
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  min-height: 32px;
-  transition: color 0.2s, transform 0.2s;
-}
-.proj-link:hover { color: var(--cyan); transform: translateX(2px); }
-.proj-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; }
-
-/* Compact Research Cards (no video) */
-.proj-card.compact {
-  grid-column: span 6;
-  justify-content: space-between;
+.work-minor p {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  max-width: 62ch;
 }
 
 /* ── Publications ── */
 .pub-list {
-  display: flex; flex-direction: column; gap: 0.8rem;
+  list-style: none;
 }
 
-.pub-row {
-  display: grid; grid-template-columns: 118px 1fr auto;
-  gap: 1.25rem; align-items: center;
-  padding: 1.2rem 1.4rem;
+.pub-item {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  gap: 0.5rem 2rem;
+  align-items: baseline;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--rule);
 }
+
+.pub-item:first-child { border-top: 1px solid var(--rule); }
 
 .pub-venue {
-  font-family: var(--mono); font-size: 0.68rem; font-weight: 600;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--accent); text-align: center;
-  background: var(--accent-dim); padding: 0.35rem 0.6rem;
-  border-radius: 7px; border: 1px solid var(--border-accent);
+  font-size: 0.875rem; font-weight: 500;
+  color: var(--ink-3);
   white-space: nowrap;
 }
 
 .pub-title {
-  font-family: var(--display); font-size: 1.1rem; font-weight: 600;
-  color: var(--text); line-height: 1.35; letter-spacing: -0.015em;
+  font-family: var(--serif);
+  font-size: 1.15rem; font-weight: 400;
+  color: var(--ink);
+  line-height: 1.35;
 }
 
 .pub-meta {
-  font-size: 0.84rem; color: var(--text-muted); margin-top: 0.25rem;
-}
-.pub-meta strong { color: var(--cyan); font-weight: 500; }
-
-.pub-links { display: flex; gap: 0.5rem; flex-shrink: 0; }
-
-.pub-link {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 36px; padding: 0.35rem 0.78rem;
-  font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
-  color: var(--accent); text-decoration: none;
-  border: 1px solid var(--border-accent); border-radius: 8px;
-  background: rgba(240, 198, 64, 0.05);
-  transition: background 0.2s var(--ease), color 0.2s var(--ease);
-}
-.pub-link:hover { background: var(--accent); color: #06090f; }
-
-/* ── Experience & Education Timeline ── */
-.timeline {
-  display: flex; flex-direction: column; gap: 0.9rem;
+  font-size: 0.875rem;
+  color: var(--ink-3);
+  margin-top: 0.25rem;
 }
 
-.exp-item, .edu-row {
-  display: grid; grid-template-columns: 200px 1fr;
-  gap: 1.75rem; padding: 1.45rem 1.55rem;
+.pub-meta strong {
+  color: var(--ink-2); font-weight: 500;
 }
 
-.exp-when, .edu-period {
-  font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
-  color: var(--cyan); letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
+.pub-links {
+  display: flex; gap: 1rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
 }
 
-.exp-where {
-  font-family: var(--mono); font-size: 0.68rem;
-  color: var(--text-muted); margin-top: 0.3rem;
+.pub-links a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s var(--ease);
+}
+.pub-links a:hover { border-bottom-color: var(--accent); }
+
+/* ── Experience & Education Rows ── */
+.entry-list {
+  display: flex; flex-direction: column;
 }
 
-.exp-role, .edu-degree {
-  font-family: var(--display); font-size: 1.25rem; font-weight: 700;
-  letter-spacing: -0.02em; color: var(--text); margin-bottom: 0.15rem;
+.entry {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 0.5rem 2.25rem;
+  padding: 1.65rem 0;
+  border-bottom: 1px solid var(--rule);
 }
 
-.exp-org, .edu-school {
-  font-size: 0.94rem; color: var(--accent); font-weight: 500;
-  margin-bottom: 0.75rem;
+.entry:first-child { border-top: 1px solid var(--rule); }
+
+.entry-time {
+  font-size: 0.875rem;
+  color: var(--ink-3);
+  padding-top: 0.2rem;
 }
 
-.exp-details {
-  list-style: none; display: flex; flex-direction: column; gap: 0.45rem;
+.entry-place {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  opacity: 0.78;
+  margin-top: 0.15rem;
 }
 
-.exp-details li {
-  font-size: 0.9rem; color: var(--text-secondary);
-  padding-left: 1.15rem; position: relative; line-height: 1.6;
+.entry-role {
+  font-family: var(--serif);
+  font-size: 1.25rem; font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
 }
 
-.exp-details li::before {
-  content: ''; position: absolute; left: 0; top: 0.62em;
-  width: 5px; height: 5px; border-radius: 50%;
-  background: var(--accent); opacity: 0.75;
+.entry-org {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  margin-top: 0.15rem;
+  margin-bottom: 0.65rem;
 }
 
-.edu-courses {
-  font-size: 0.86rem; color: var(--text-muted); line-height: 1.65;
+.entry-bullets {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 0.45rem;
+  max-width: 64ch;
 }
 
-.edu-thesis-block {
-  margin-top: 0.75rem; padding: 0.7rem 0.95rem;
-  background: rgba(240, 198, 64, 0.05);
-  border-left: 2px solid var(--accent);
-  border-radius: 0 8px 8px 0;
+.entry-bullets li {
+  font-size: 0.925rem;
+  color: var(--ink-2);
+  line-height: 1.6;
+  padding-left: 1rem;
+  position: relative;
 }
 
-.edu-thesis-label {
-  font-family: var(--mono); font-size: 0.62rem; font-weight: 600;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 0.15rem;
+.entry-bullets li::before {
+  content: '–';
+  position: absolute; left: 0; top: 0;
+  color: var(--ink-3);
 }
 
-.edu-thesis-text { font-size: 0.86rem; color: var(--text-secondary); }
-
-/* ── Skills Grid ── */
-.skills-layout {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+.entry-note {
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  max-width: 64ch;
+  line-height: 1.6;
 }
 
-.sk-group { padding: 1.35rem; }
-
-.sk-label {
-  font-family: var(--mono); font-size: 0.68rem; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 0.95rem;
-  padding-bottom: 0.65rem; border-bottom: 1px solid var(--border);
+.entry-note + .entry-note {
+  margin-top: 0.35rem;
+  color: var(--ink-3);
 }
 
-.sk-list { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-
-.sk-item {
-  font-size: 0.82rem; color: var(--text-secondary);
-  padding: 0.3rem 0.65rem; border-radius: 7px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid var(--border);
+/* ── Technical Focus & Languages (Clean tabular layout, zero tag soup) ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3rem;
 }
 
-/* ── Languages ── */
-.lang-row {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+.skill-group h3 {
+  font-size: 0.9rem; font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
 }
 
-.lang-item { padding: 1.15rem 1.25rem; }
-
-.lang-name {
-  font-family: var(--display); font-size: 1.12rem; font-weight: 600;
-  color: var(--text); margin-bottom: 0.2rem;
+.skill-group p {
+  font-size: 0.925rem;
+  color: var(--ink-2);
+  line-height: 1.65;
 }
 
-.lang-lvl {
-  font-family: var(--mono); font-size: 0.66rem; font-weight: 600;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan);
+.languages-row {
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; gap: 1.25rem 3rem;
+}
+
+.lang-item {
+  font-size: 0.925rem;
+  color: var(--ink-2);
+}
+
+.lang-item strong {
+  color: var(--ink); font-weight: 500;
+  margin-right: 0.4rem;
 }
 
 /* ── Footer ── */
 footer {
-  position: relative; z-index: 2;
-  padding: 2.75rem clamp(1.25rem, 4vw, 3rem);
-  border-top: 1px solid var(--border);
-  background: rgba(6, 9, 15, 0.65);
-  backdrop-filter: blur(12px);
-}
-
-.footer-inner {
-  max-width: 1240px; margin: 0 auto;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 2.5rem clamp(1.25rem, 4vw, 2.5rem) 4rem;
+  border-top: 1px solid var(--rule);
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 1rem;
+  font-size: 0.875rem;
+  color: var(--ink-3);
 }
 
-.footer-text {
-  font-family: var(--mono); font-size: 0.72rem;
-  color: var(--text-muted); letter-spacing: 0.08em;
+footer a {
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+footer a:hover { color: var(--ink); }
+
+.footer-links {
+  display: flex; flex-wrap: wrap; gap: 1.25rem;
 }
 
-.footer-links { display: flex; gap: 1.25rem; }
-.footer-links a {
-  font-family: var(--mono); font-size: 0.72rem; color: var(--text-secondary);
-  text-decoration: none; transition: color 0.2s;
-}
-.footer-links a:hover { color: var(--accent); }
+/* ── Responsive ── */
+@media (max-width: 760px) {
+  .nav-links {
+    display: none;
+    position: absolute; top: 64px; left: 0; right: 0;
+    background: rgba(12, 13, 16, 0.98);
+    border-bottom: 1px solid var(--rule);
+    flex-direction: column; align-items: flex-start;
+    padding: 1rem clamp(1.25rem, 4vw, 2.5rem) 1.5rem;
+    gap: 0.25rem;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a {
+    display: block; padding: 0.65rem 0; width: 100%; font-size: 0.95rem;
+  }
+  .nav-toggle { display: inline-flex; }
 
-/* ── Scroll Reveal ── */
-.reveal {
-  opacity: 0; transform: translateY(20px);
-  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  .intro { padding: 3.25rem 0 3rem; }
+  section { padding: 3.25rem 0; }
+
+  .work-grid { grid-template-columns: 1fr; gap: 2.75rem; }
+  .work-item.wide { grid-column: auto; }
+  .work-minor { grid-template-columns: 1fr; gap: 0.65rem; }
+
+  .pub-item { grid-template-columns: 1fr; gap: 0.35rem; }
+  .pub-links { margin-top: 0.35rem; }
+
+  .entry { grid-template-columns: 1fr; gap: 0.35rem; padding: 1.35rem 0; }
+  .skills-grid { grid-template-columns: 1fr; gap: 1.5rem; }
 }
-.reveal.vis { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
-/* ── Responsive Breakpoints ── */
-@media (max-width: 1024px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-  .proj-card, .proj-card.featured, .proj-card.compact { grid-column: span 6; }
-  .skills-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lang-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 720px) {
-  nav .nav-cta { display: none; }
-  nav .nav-links {
-    display: none; position: absolute; top: 64px; left: 0; right: 0;
-    background: rgba(6, 9, 15, 0.97); backdrop-filter: blur(20px);
-    flex-direction: column; align-items: stretch;
-    padding: 1rem 1.25rem 1.4rem; gap: 0.35rem;
-    border-bottom: 1px solid var(--border);
-  }
-  nav .nav-links.open { display: flex; }
-  nav .nav-links a { padding: 0.75rem 0.85rem; font-size: 0.8rem; }
-  .nav-toggle { display: inline-flex; flex-direction: column; }
-
-  .hero { min-height: auto; padding-top: 88px; padding-bottom: 2.25rem; }
-  .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-name { font-size: clamp(2.25rem, 10vw, 3.1rem); }
-  .hero-desc { font-size: 0.95rem; }
-
-  .pub-row { grid-template-columns: 1fr; gap: 0.65rem; padding: 1.1rem; }
-  .pub-venue { justify-self: start; }
-  .pub-links { justify-self: start; }
-
-  .proj-card, .proj-card.featured, .proj-card.compact { grid-column: span 12; }
-  .exp-item, .edu-row { grid-template-columns: 1fr; gap: 0.55rem; padding: 1.2rem; }
-  .skills-layout { grid-template-columns: 1fr; }
-  .lang-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  section { padding: 3.1rem 0; }
-}
-
-/* ── Print View ── */
 @media print {
-  @page { size: A4; margin: 10mm; }
-  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { background: #fff; color: #111; font-size: 9pt; }
-  body::before, #spatial-canvas, nav, .hero-reel, .proj-media, .proj-toolbar, footer { display: none !important; }
-  .glass { background: #fff; border: 1px solid #ddd; box-shadow: none; backdrop-filter: none; }
-  .reveal { opacity: 1; transform: none; }
-  .hero { min-height: auto; padding: 0 0 12pt; }
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-name, .hero-name span, .sh-title, .pub-title, .proj-name, .exp-role, .edu-degree { color: #111 !important; -webkit-text-fill-color: #111; }
-  .hero-desc, .proj-desc, .exp-details li, .pub-meta { color: #333; }
-  .proj-card { grid-column: span 6; page-break-inside: avoid; }
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; color: #111; font-size: 9.5pt; }
+  header, .media-frame, .filters, footer { display: none !important; }
+  section { padding: 14pt 0; border-top-color: #ddd; }
+  .intro { padding: 0 0 14pt; }
+  .intro h1, h2, .work-title, .pub-title, .entry-role { color: #111; }
+  .intro-lead, .work-desc, .entry-bullets li, .skill-group p, .pub-meta { color: #333; }
+  .work-grid { gap: 12pt; }
+  .work-links a, .pub-links a { color: #111; text-decoration: underline; }
 }
 </style>
 </head>
 <body>
-<a href="#main-content" class="skip-link">Skip to content</a>
-<canvas id="spatial-canvas" aria-hidden="true"></canvas>
+<a href="#main" class="skip-link">Skip to content</a>
 
-<nav aria-label="Primary">
-  <a href="#top" class="nav-brand">
-    <span class="nav-mark">HKG</span>
-    <span class="nav-brand-text">Hari Krishna Gadi</span>
-  </a>
-  <div class="nav-right">
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#skills">Skills</a></li>
-    </ul>
-    <a href="Hari_Krishna_Gadi_CV.pdf" download class="nav-cta">
-      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      CV PDF
-    </a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
-      <span></span><span></span><span></span>
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="site-name">Hari Krishna Gadi</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#work">Selected Work</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="Hari_Krishna_Gadi_CV.pdf" download class="nav-cv">CV (PDF)</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
     </button>
   </div>
-</nav>
+</header>
 
-<main class="container" id="main-content">
+<main id="main">
 
-  <!-- ═══ HERO ═══ -->
-  <section class="hero" id="top">
-    <div class="hero-grid">
-      <div class="hero-left">
-        <div class="hero-id">
-          <div class="hero-photo-wrap">
-            <img src="hari_cv.jpg" alt="Hari Krishna Gadi" class="hero-photo" width="72" height="72">
-          </div>
-          <div class="hero-pill">
-            <span class="hero-pill-dot" aria-hidden="true"></span>
-            Munich, Germany &middot; Spatial AI &amp; ML Systems
-          </div>
-        </div>
-
-        <div class="hero-overline">AI Engineer &middot; SLAM, Computer Vision &amp; Spatial AI</div>
-        <h1 class="hero-name">Hari Krishna <span>Gadi</span></h1>
-        <p class="hero-desc">
-          Founding ML Engineer &amp; PhD Researcher at TU Munich (previously Industrial PhD at Huawei Munich Research Centre) with first-author publications at ICLR 2026 and ACM SIGSPATIAL 2024. Building production AI systems across Visual-Inertial SLAM, 3D World Models, Edge Diffusion Inference, and Agentic Workflows.
-        </p>
-
-        <div class="hero-metrics">
-          <div class="metric-chip">
-            <div class="metric-val gold">ICLR '26</div>
-            <div class="metric-lbl">First Author</div>
-          </div>
-          <div class="metric-chip">
-            <div class="metric-val cyan">92.42 CP</div>
-            <div class="metric-lbl">FlexVIO SLAM</div>
-          </div>
-          <div class="metric-chip">
-            <div class="metric-val gold">3.09&times;</div>
-            <div class="metric-lbl">Edge DiT Speed</div>
-          </div>
-          <div class="metric-chip">
-            <div class="metric-val">4+ yrs</div>
-            <div class="metric-lbl">TUM &amp; Huawei</div>
-          </div>
-        </div>
-
-        <div class="hero-actions">
-          <a href="Hari_Krishna_Gadi_CV.pdf" download class="btn-primary">
-            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download CV
-          </a>
-          <a href="#projects" class="btn-secondary">
-            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            Watch Research Demos
-          </a>
-        </div>
-
-        <div class="hero-contacts">
-          <a href="mailto:harikrishna.gadi@tum.de" class="hc-item">
-            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            harikrishna.gadi@tum.de
-          </a>
-          <a href="tel:+491787311286" class="hc-item">
-            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0122 16.92z"/></svg>
-            +49 178 7311286
-          </a>
-          <a href="https://github.com/harikrishnagadi" target="_blank" rel="noopener" class="hc-item">
-            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/hari-krishna-gadi-b75567138/" target="_blank" rel="noopener" class="hc-item">
-            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
-          </a>
-        </div>
+  <section class="intro" id="top">
+    <div class="intro-top">
+      <img src="hari_cv.jpg" alt="Hari Krishna Gadi" class="portrait" width="68" height="68">
+      <div class="intro-meta">
+        <span class="intro-role">AI Engineer — SLAM, Computer Vision &amp; Spatial AI</span>
+        <span class="intro-loc">Munich, Germany</span>
       </div>
+    </div>
 
-      <div class="hero-right">
-        <div class="hero-reel" aria-label="Research demo showreel">
-          <div class="reel-topbar">
-            <div class="reel-topbar-left">
-              <span class="reel-live-dot" aria-hidden="true"></span>
-              Research &amp; Engineering Showreel
-            </div>
-            <div class="reel-controls">
-              <button class="reel-nav-btn" id="reel-prev" aria-label="Previous demo">
-                <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <button class="reel-nav-btn" id="reel-next" aria-label="Next demo">
-                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-            </div>
-          </div>
+    <h1>Hari Krishna Gadi</h1>
 
-          <div class="reel-viewport">
-            <div class="reel-slide active" data-tag="C++17 SLAM · 92.42 CP · 0.276 m ATE" data-title="FlexVIO v2.4b — Global VI-BA &amp; Online Stereo-Flex Calibration" data-href="#proj-flexvio">
-              <video src="media/flexvio_loop.mp4" poster="media/flexvio_poster.jpg" muted loop playsinline preload="auto"></video>
-            </div>
+    <p class="intro-lead">
+      Founding ML Engineer at studio vaai. and PhD Researcher at TU Munich (previously Industrial PhD at Huawei Munich Research Centre), with first-author papers at ICLR 2026 and ACM SIGSPATIAL 2024. I build production systems across visual-inertial SLAM, 3D world models, quantized edge inference, and agentic workflows.
+    </p>
 
-            <div class="reel-slide" data-tag="Spatial AI · World Models" data-title="CartoWorld — 3D OSM Grounded Counterfactual Video Rollouts" data-href="#proj-cartoworld">
-              <video src="media/cartoworld_demo.mp4" poster="media/cartoworld_poster.jpg" muted loop playsinline preload="metadata"></video>
-            </div>
-
-            <div class="reel-slide" data-tag="Edge AI · 3.09× Speedup · 0.00 OCR CER" data-title="Weight-Compiled DiT — FLUX.2-klein-4B &amp; Ideogram 4.6 dev" data-href="#proj-dit">
-              <video src="media/weight_compiled_dit_loop.mp4" poster="media/weight_compiled_dit_poster.jpg" muted loop playsinline preload="metadata"></video>
-            </div>
-
-            <div class="reel-slide" data-tag="ICLR 2026 · First Author" data-title="HierLoc — Image-Based Geolocation in Hyperbolic Space" data-href="#proj-hierloc">
-              <video src="hierloc_ad.mp4" muted loop playsinline preload="metadata"></video>
-            </div>
-
-            <div class="reel-slide" data-tag="Munich Innovation Award 2026 · MCP" data-title="KI-Beirat — 4-Model Deliberative Council for Municipal Knowledge" data-href="#proj-kibeirat">
-              <video src="media/kibeirat_loop.mp4" poster="media/kibeirat_poster.jpg" muted loop playsinline preload="metadata"></video>
-            </div>
-          </div>
-
-          <div class="reel-caption-bar">
-            <div>
-              <span class="reel-tag" id="reel-tag">C++17 SLAM &middot; 92.42 CP &middot; 0.276 m ATE</span>
-              <span class="reel-title" id="reel-title">FlexVIO v2.4b — Global VI-BA &amp; Online Stereo-Flex Calibration</span>
-            </div>
-            <a href="#proj-flexvio" class="reel-jump" id="reel-jump">Details &rarr;</a>
-          </div>
-
-          <div class="reel-dots" role="tablist" aria-label="Showreel slides">
-            <button class="reel-dot active" data-idx="0" aria-label="Show FlexVIO demo"></button>
-            <button class="reel-dot" data-idx="1" aria-label="Show CartoWorld demo"></button>
-            <button class="reel-dot" data-idx="2" aria-label="Show Weight-Compiled DiT demo"></button>
-            <button class="reel-dot" data-idx="3" aria-label="Show HierLoc demo"></button>
-            <button class="reel-dot" data-idx="4" aria-label="Show KI-Beirat demo"></button>
-          </div>
-        </div>
+    <div class="intro-actions">
+      <a href="Hari_Krishna_Gadi_CV.pdf" download class="btn-cv">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV
+      </a>
+      <div class="contact-links">
+        <a href="mailto:harikrishna.gadi@tum.de">harikrishna.gadi@tum.de</a>
+        <a href="https://github.com/harikrishnagadi" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/hari-krishna-gadi-b75567138/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="tel:+491787311286">+49 178 7311286</a>
       </div>
     </div>
   </section>
 
-  <!-- ═══ PROJECTS (BENTO MOTION GRID) ═══ -->
-  <section id="projects">
-    <div class="sh reveal">
-      <span class="sh-num">01</span>
-      <h2 class="sh-title">Selected Projects &amp; Systems</h2>
-      <span class="sh-line"></span>
-    </div>
-
-    <div class="proj-toolbar reveal">
-      <div class="filter-pills" role="group" aria-label="Filter projects by domain">
-        <button class="filter-btn active" data-filter="all">All (9)</button>
-        <button class="filter-btn" data-filter="spatial">Spatial AI &amp; SLAM</button>
+  <!-- ── Selected Work ── -->
+  <section id="work">
+    <div class="section-head">
+      <h2>Selected Work</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="spatial">Spatial &amp; SLAM</button>
         <button class="filter-btn" data-filter="systems">Edge &amp; Inference</button>
-        <button class="filter-btn" data-filter="agents">Agentic AI &amp; LLMs</button>
+        <button class="filter-btn" data-filter="agents">Agents &amp; LLMs</button>
       </div>
-      <span class="proj-hint">Videos auto-play on view &middot; click any preview to pause/play</span>
     </div>
 
-    <div class="proj-grid">
+    <div class="work-grid">
 
-      <!-- 1. FlexVIO (Featured + Cinetic Loop) -->
-      <article class="proj-card featured glass reveal" id="proj-flexvio" data-cat="spatial systems">
-        <div class="proj-media" data-video-card role="button" tabindex="0" aria-label="Toggle FlexVIO animation playback">
-          <span class="media-badge">Cinetic Loop &middot; Live Trajectory</span>
-          <video class="auto-loop" src="media/flexvio_loop.mp4" poster="media/flexvio_poster.jpg" muted loop playsinline preload="metadata"></video>
-          <span class="media-toggle" aria-hidden="true">
+      <article class="work-item wide" id="proj-flexvio" data-cat="spatial systems">
+        <div class="media-frame" data-video-card role="button" tabindex="0" aria-label="Toggle FlexVIO playback">
+          <video src="media/flexvio_loop.mp4" poster="media/flexvio_poster.jpg" muted loop playsinline preload="auto"></video>
+          <span class="media-control" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           </span>
         </div>
-        <div class="proj-label">Visual-Inertial SLAM &middot; C++17</div>
-        <h3 class="proj-name">FlexVIO v2.4b</h3>
-        <p class="proj-desc">
-          Clean-room, cold-start whole-walk Visual-Inertial Bundle Adjustment in native C++17 (SO(3) &times; &#8477;&sup3; Lie-group LM + per-landmark Schur complement) for Meta Project Aria smart glasses. Jointly calibrates wearable stereo-flex, thermal focal drift, and dual-IMU time offsets online with zero training-set priors.
+        <div class="work-head">
+          <h3 class="work-title">FlexVIO v2.4b</h3>
+          <span class="work-sub">C++17 Visual-Inertial SLAM · 92.42 CP · 0.276 m Sim3 ATE</span>
+        </div>
+        <p class="work-desc">
+          Clean-room whole-walk visual-inertial bundle adjustment in native C++17 (SO(3) &times; &#8477;&sup3; Lie-group LM with per-landmark Schur complement) for Meta Project Aria smart glasses. Jointly calibrates wearable stereo-flex, thermal focal drift, and dual-IMU time offsets online with zero training-set priors.
         </p>
-        <div class="proj-stat-strip">
-          <span class="stat-pill">92.42 Mean CP</span>
-          <span class="stat-pill">0.276 m Sim3 ATE</span>
-          <span class="stat-pill">Beats SLAM Dunk (92.05)</span>
-        </div>
-        <div class="proj-tags">
-          <span class="proj-tag">C++17</span>
-          <span class="proj-tag">Visual-Inertial SLAM</span>
-          <span class="proj-tag">SE(3) / VI-BA</span>
-          <span class="proj-tag">Dual-IMU</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/harikrishnagadi/lamaria-vio" target="_blank" rel="noopener" class="proj-link">
-            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-            GitHub
-          </a>
-          <a href="https://lamaria.ethz.ch/leaderboard" target="_blank" rel="noopener" class="proj-link">
-            <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-            Benchmark
-          </a>
-          <a href="media/flexvio_trajectory.jpg" target="_blank" class="proj-link">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            Full Map
-          </a>
+        <div class="work-links">
+          <a href="https://github.com/harikrishnagadi/lamaria-vio" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://lamaria.ethz.ch/leaderboard" target="_blank" rel="noopener">Benchmark</a>
+          <a href="media/flexvio_trajectory.jpg" target="_blank">Trajectory Map</a>
         </div>
       </article>
 
-      <!-- 2. Weight-Compiled DiT (Featured + Cinetic Loop) -->
-      <article class="proj-card featured glass reveal" id="proj-dit" data-cat="systems">
-        <div class="proj-media" data-video-card role="button" tabindex="0" aria-label="Toggle Weight-Compiled DiT animation playback">
-          <span class="media-badge gold">Cinetic Loop &middot; Real FLUX.2 Outputs</span>
-          <video class="auto-loop" src="media/weight_compiled_dit_loop.mp4" poster="media/weight_compiled_dit_poster.jpg" muted loop playsinline preload="metadata"></video>
-          <span class="media-toggle" aria-hidden="true">
+      <article class="work-item" id="proj-dit" data-cat="systems">
+        <div class="media-frame" data-video-card role="button" tabindex="0" aria-label="Toggle Weight-Compiled DiT playback">
+          <video src="media/weight_compiled_dit_loop.mp4" poster="media/weight_compiled_dit_poster.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="media-control" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           </span>
         </div>
-        <div class="proj-label">Edge AI &middot; Quantization &amp; DiT Inference</div>
-        <h3 class="proj-name">Weight-Compiled DiT</h3>
-        <p class="proj-desc">
-          Per-model spectral weight profiling and activation-residual anatomy compiler for Diffusion Transformers (FLUX.2-klein-4B &amp; Ideogram 4.6 dev 9.28B) on Apple Silicon M2 (16 GB). Combines Group-64 INT8, Mid-Trough / Front-Tower residual reuse, and custom C, Metal, and AMX kernels.
+        <div class="work-head">
+          <h3 class="work-title">Weight-Compiled DiT</h3>
+          <span class="work-sub">1.6&times;&ndash;3.1&times; speedup · Apple Metal &amp; AMX</span>
+        </div>
+        <p class="work-desc">
+          Per-model spectral weight profiling and residual-anatomy compiler for FLUX.2-klein-4B and Ideogram 4.6 dev (9.28B) on Apple M2, combining Group-64 INT8, layer-trough reuse, and custom C/Metal kernels for 3.6&times; memory savings and 0.00 OCR CER.
         </p>
-        <div class="proj-stat-strip">
-          <span class="stat-pill">1.6&times;&ndash;3.1&times; Speedup</span>
-          <span class="stat-pill">3.6&times; Memory Saved</span>
-          <span class="stat-pill">0.00 OCR CER</span>
-        </div>
-        <div class="proj-tags">
-          <span class="proj-tag">INT8 / W4A16</span>
-          <span class="proj-tag">Apple Metal / AMX</span>
-          <span class="proj-tag">FLUX.2 / Ideogram</span>
-          <span class="proj-tag">Custom C</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/harikrishnagadi/weight-compiled-dit" target="_blank" rel="noopener" class="proj-link">
-            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-            GitHub
-          </a>
-          <a href="media/weight_compiled_dit_full.jpg" target="_blank" class="proj-link">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            Full Contact Sheet
-          </a>
+        <div class="work-links">
+          <a href="https://github.com/harikrishnagadi/weight-compiled-dit" target="_blank" rel="noopener">GitHub</a>
+          <a href="media/weight_compiled_dit_full.jpg" target="_blank">Contact Sheet</a>
         </div>
       </article>
 
-      <!-- 3. CartoWorld -->
-      <article class="proj-card glass reveal" id="proj-cartoworld" data-cat="spatial">
-        <div class="proj-media" data-video-card role="button" tabindex="0" aria-label="Toggle CartoWorld demo playback">
-          <span class="media-badge">Real Rollout Demo</span>
-          <video class="auto-loop" src="media/cartoworld_demo.mp4" poster="media/cartoworld_poster.jpg" muted loop playsinline preload="metadata"></video>
-          <span class="media-toggle" aria-hidden="true">
+      <article class="work-item" id="proj-cartoworld" data-cat="spatial">
+        <div class="media-frame" data-video-card role="button" tabindex="0" aria-label="Toggle CartoWorld playback">
+          <video src="media/cartoworld_demo.mp4" poster="media/cartoworld_poster.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="media-control" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           </span>
         </div>
-        <div class="proj-label">Spatial AI &middot; 3D World Models</div>
-        <h3 class="proj-name">CartoWorld</h3>
-        <p class="proj-desc">
+        <div class="work-head">
+          <h3 class="work-title">CartoWorld</h3>
+          <span class="work-sub">3D OSM / LoD2 World Models</span>
+        </div>
+        <p class="work-desc">
           Cartographic dual-memory grounding for real-world video simulation (Wan2.1-VACE + ZeroRICE + 3D OSM/LoD2), enabling counterfactual camera control and geometrically consistent urban rollouts.
         </p>
-        <div class="proj-tags">
-          <span class="proj-tag">World Models</span>
-          <span class="proj-tag">3D OSM / LoD2</span>
-          <span class="proj-tag">PyTorch</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/harikrishnagadi/cartoworld" target="_blank" rel="noopener" class="proj-link">
-            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-            GitHub
-          </a>
+        <div class="work-links">
+          <a href="https://github.com/harikrishnagadi/cartoworld" target="_blank" rel="noopener">GitHub</a>
         </div>
       </article>
 
-      <!-- 4. HierLoc -->
-      <article class="proj-card glass reveal" id="proj-hierloc" data-cat="spatial">
-        <div class="proj-media" data-video-card role="button" tabindex="0" aria-label="Toggle HierLoc demo playback">
-          <span class="media-badge gold">ICLR 2026</span>
-          <video class="auto-loop" src="hierloc_ad.mp4" muted loop playsinline preload="metadata"></video>
-          <span class="media-toggle" aria-hidden="true">
+      <article class="work-item" id="proj-hierloc" data-cat="spatial">
+        <div class="media-frame" data-video-card role="button" tabindex="0" aria-label="Toggle HierLoc playback">
+          <video src="hierloc_ad.mp4" muted loop playsinline preload="metadata"></video>
+          <span class="media-control" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           </span>
         </div>
-        <div class="proj-label">Research &middot; ICLR 2026 (First Author)</div>
-        <h3 class="proj-name">HierLoc</h3>
-        <p class="proj-desc">
-          Hierarchical image-based geolocation trained in hyperbolic space over 4.9M images, embedding geographic taxonomy (continent &rarr; country &rarr; city) directly in curved geometry.
-        </p>
-        <div class="proj-tags">
-          <span class="proj-tag">PyTorch</span>
-          <span class="proj-tag">Hyperbolic ML</span>
-          <span class="proj-tag">ViT</span>
+        <div class="work-head">
+          <h3 class="work-title">HierLoc</h3>
+          <span class="work-sub">ICLR 2026 · First Author</span>
         </div>
-        <div class="proj-links">
-          <a href="https://harikrishnagadi.github.io/iclr-website/" target="_blank" rel="noopener" class="proj-link">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-            Project Site
-          </a>
-          <a href="https://arxiv.org/abs/2601.23064" target="_blank" rel="noopener" class="proj-link">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            arXiv
-          </a>
+        <p class="work-desc">
+          Hierarchical image-based geolocation trained in hyperbolic space over 4.9M images, embedding geographic taxonomy (continent, country, city) directly in curved geometry.
+        </p>
+        <div class="work-links">
+          <a href="https://harikrishnagadi.github.io/iclr-website/" target="_blank" rel="noopener">Project Site</a>
+          <a href="https://arxiv.org/abs/2601.23064" target="_blank" rel="noopener">arXiv</a>
         </div>
       </article>
 
-      <!-- 5. KI-Beirat (Cinetic Loop) -->
-      <article class="proj-card glass reveal" id="proj-kibeirat" data-cat="agents">
-        <div class="proj-media" data-video-card role="button" tabindex="0" aria-label="Toggle KI-Beirat architecture animation">
-          <span class="media-badge gold">Cinetic Loop &middot; Live System</span>
-          <video class="auto-loop" src="media/kibeirat_loop.mp4" poster="media/kibeirat_poster.jpg" muted loop playsinline preload="metadata"></video>
-          <span class="media-toggle" aria-hidden="true">
+      <article class="work-item" id="proj-kibeirat" data-cat="agents">
+        <div class="media-frame" data-video-card role="button" tabindex="0" aria-label="Toggle KI-Beirat playback">
+          <video src="media/kibeirat_loop.mp4" poster="media/kibeirat_poster.jpg" muted loop playsinline preload="metadata"></video>
+          <span class="media-control" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           </span>
         </div>
-        <div class="proj-label">Award &middot; Munich Innovation Award 2023 &amp; 2026</div>
-        <h3 class="proj-name">KI-Beirat</h3>
-        <p class="proj-desc">
-          Deliberative 4-model AI council (gpt-oss-120b, kimi-latest, gemma-4-31b, qwen3-coder-30b) with shared Qdrant evidence pool, cross-critique hallucination pruning, MucGPT MCP integration, and DSGVO confidential compute. 2&times; Finalist &amp; Recognition Prize winner.
-        </p>
-        <div class="proj-tags">
-          <span class="proj-tag">Multi-LLM Council</span>
-          <span class="proj-tag">RAG &amp; MCP</span>
-          <span class="proj-tag">DSGVO</span>
+        <div class="work-head">
+          <h3 class="work-title">KI-Beirat</h3>
+          <span class="work-sub">Munich Innovation Award 2023 &amp; 2026</span>
         </div>
-        <div class="proj-links">
-          <a href="https://kvr-ki-assistent.de" target="_blank" rel="noopener" class="proj-link">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-            Live System
-          </a>
-          <a href="https://www.munich-business.eu/dam/jcr:92977774-86cc-4ec3-b695-4d042342a882/260721_KI-Beirat-Daten+Wissen_mit_KI_bereitstellen_Innovationswettbewerb2026_Onepager.pdf" target="_blank" rel="noopener" class="proj-link">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            One-Pager
-          </a>
+        <p class="work-desc">
+          Deliberative four-model AI council (gpt-oss-120b, kimi-latest, gemma-4-31b, qwen3-coder-30b) over a shared Qdrant evidence pool with cross-critique hallucination pruning, MucGPT MCP integration, and DSGVO confidential compute.
+        </p>
+        <div class="work-links">
+          <a href="https://kvr-ki-assistent.de" target="_blank" rel="noopener">Live System</a>
+          <a href="https://www.munich-business.eu/dam/jcr:92977774-86cc-4ec3-b695-4d042342a882/260721_KI-Beirat-Daten+Wissen_mit_KI_bereitstellen_Innovationswettbewerb2026_Onepager.pdf" target="_blank" rel="noopener">Award One-Pager</a>
         </div>
       </article>
 
-      <!-- 6. Proactive Caller Assistant -->
-      <article class="proj-card featured glass reveal" data-cat="agents">
-        <div class="proj-media" data-video-card role="button" tabindex="0" aria-label="Toggle Proactive Caller Assistant demo">
-          <span class="media-badge">Huawei PAgents</span>
-          <video class="auto-loop" src="proactive_caller_assistant.mp4" muted loop playsinline preload="metadata"></video>
-          <span class="media-toggle" aria-hidden="true">
+      <article class="work-item" data-cat="agents">
+        <div class="media-frame" data-video-card role="button" tabindex="0" aria-label="Toggle Proactive Caller Assistant playback">
+          <video src="proactive_caller_assistant.mp4" muted loop playsinline preload="metadata"></video>
+          <span class="media-control" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           </span>
         </div>
-        <div class="proj-label">Proactive Agents &middot; Huawei</div>
-        <h3 class="proj-name">Proactive Caller Assistant</h3>
-        <p class="proj-desc">
-          Context-aware Sense &rarr; Reason &rarr; Tool &rarr; Act agent that proactively surfaces calendar context, past history, and real-time actions during live calls across devices.
-        </p>
-        <div class="proj-tags">
-          <span class="proj-tag">Proactive AI</span>
-          <span class="proj-tag">Multi-Device</span>
-          <span class="proj-tag">HarmonyOS</span>
+        <div class="work-head">
+          <h3 class="work-title">Proactive Caller Assistant</h3>
+          <span class="work-sub">Huawei PAgents · HarmonyOS</span>
         </div>
-        <div class="proj-links">
-          <a href="pagents.html" class="proj-link">
-            <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-            Full Demo
-          </a>
+        <p class="work-desc">
+          Context-aware Sense &rarr; Reason &rarr; Tool &rarr; Act agent that surfaces calendar context, prior history, and suggested actions across devices during live phone calls.
+        </p>
+        <div class="work-links">
+          <a href="pagents.html">Full Demo</a>
         </div>
       </article>
 
-      <!-- 7. DMS Proactive Safety -->
-      <article class="proj-card featured glass reveal" data-cat="agents spatial">
-        <div class="proj-media" data-video-card role="button" tabindex="0" aria-label="Toggle DMS Proactive Safety demo">
-          <span class="media-badge">Huawei DMS</span>
-          <video class="auto-loop" src="DMS_proactive_demo.mp4" muted loop playsinline preload="metadata"></video>
-          <span class="media-toggle" aria-hidden="true">
+      <article class="work-item" data-cat="agents spatial">
+        <div class="media-frame" data-video-card role="button" tabindex="0" aria-label="Toggle DMS Proactive Safety playback">
+          <video src="DMS_proactive_demo.mp4" muted loop playsinline preload="metadata"></video>
+          <span class="media-control" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
           </span>
         </div>
-        <div class="proj-label">Proactive Agents &middot; Huawei</div>
-        <h3 class="proj-name">DMS Proactive Safety</h3>
-        <p class="proj-desc">
-          Real-time driver monitoring with proactive safety interventions: in-cabin fatigue detection, cognitive load estimation, and context-aware alerts.
+        <div class="work-head">
+          <h3 class="work-title">DMS Proactive Safety</h3>
+          <span class="work-sub">Huawei · Real-time Computer Vision</span>
+        </div>
+        <p class="work-desc">
+          In-cabin driver monitoring with proactive safety interventions combining fatigue detection, cognitive load estimation, and context-aware alerts.
         </p>
-        <div class="proj-tags">
-          <span class="proj-tag">Computer Vision</span>
-          <span class="proj-tag">In-Cabin DMS</span>
-          <span class="proj-tag">Real-time</span>
-        </div>
-        <div class="proj-links">
-          <a href="pagents.html" class="proj-link">
-            <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-            Full Demo
-          </a>
+        <div class="work-links">
+          <a href="pagents.html">Full Demo</a>
         </div>
       </article>
 
-      <!-- 8. Road Network Matching -->
-      <article class="proj-card compact glass reveal" data-cat="spatial">
-        <div>
-          <div class="proj-label">Research &middot; ACM SIGSPATIAL 2024</div>
-          <h3 class="proj-name">Road Network Matching</h3>
-          <p class="proj-desc">
-            Graph-embedding framework for matching heterogeneous road networks across map providers, establishing state-of-the-art conflation accuracy on multi-source spatial benchmarks.
-          </p>
-        </div>
-        <div>
-          <div class="proj-tags">
-            <span class="proj-tag">Graph Neural Networks</span>
-            <span class="proj-tag">Embeddings</span>
-            <span class="proj-tag">PostGIS</span>
-          </div>
-          <div class="proj-links">
-            <a href="https://dl.acm.org/doi/epdf/10.1145/3687123.3698283" target="_blank" rel="noopener" class="proj-link">
-              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              ACM Paper
-            </a>
-          </div>
-        </div>
-      </article>
+    </div>
 
-      <!-- 9. Turnback -->
-      <article class="proj-card compact glass reveal" data-cat="agents spatial">
+    <div class="work-minor-list">
+      <div class="work-minor" data-cat="spatial">
         <div>
-          <div class="proj-label">Research &middot; EMNLP 2025</div>
-          <h3 class="proj-name">Turnback — Geospatial Cognition Benchmark</h3>
-          <p class="proj-desc">
-            Systematic benchmark evaluating geospatial cognition, route navigation, and spatial reasoning reliability across frontier large language models.
-          </p>
+          <h3>Road Network Matching</h3>
+          <p>Graph-embedding framework for conflating heterogeneous road networks across map sources (ACM SIGSPATIAL 2024, first author).</p>
         </div>
-        <div>
-          <div class="proj-tags">
-            <span class="proj-tag">LLM Evaluation</span>
-            <span class="proj-tag">Geospatial Reasoning</span>
-            <span class="proj-tag">Benchmarking</span>
-          </div>
-          <div class="proj-links">
-            <a href="https://arxiv.org/abs/2509.18173" target="_blank" rel="noopener" class="proj-link">
-              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              arXiv Paper
-            </a>
-          </div>
+        <div class="work-links">
+          <a href="https://dl.acm.org/doi/epdf/10.1145/3687123.3698283" target="_blank" rel="noopener">ACM Paper</a>
         </div>
-      </article>
+      </div>
 
+      <div class="work-minor" data-cat="agents spatial">
+        <div>
+          <h3>Turnback — Geospatial Cognition Benchmark</h3>
+          <p>Benchmark evaluating spatial reasoning, route navigation, and geographic understanding in large language models (EMNLP 2025).</p>
+        </div>
+        <div class="work-links">
+          <a href="https://arxiv.org/abs/2509.18173" target="_blank" rel="noopener">arXiv Paper</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ═══ PUBLICATIONS ═══ -->
+  <!-- ── Publications ── -->
   <section id="publications">
-    <div class="sh reveal">
-      <span class="sh-num">02</span>
-      <h2 class="sh-title">Publications</h2>
-      <span class="sh-line"></span>
+    <div class="section-head">
+      <h2>Publications</h2>
     </div>
-    <div class="pub-list">
-      <div class="pub-row glass reveal">
-        <span class="pub-venue">ICLR '26</span>
+    <ul class="pub-list">
+      <li class="pub-item">
+        <span class="pub-venue">ICLR 2026</span>
         <div>
           <div class="pub-title">HierLoc: Image-Based Geolocation Trained in Hyperbolic Space</div>
-          <div class="pub-meta"><strong>First Author</strong> &middot; Full paper, Rio de Janeiro</div>
+          <div class="pub-meta"><strong>First Author</strong> · Full paper, Rio de Janeiro</div>
         </div>
         <div class="pub-links">
-          <a href="https://harikrishnagadi.github.io/iclr-website/" target="_blank" rel="noopener" class="pub-link">Site</a>
-          <a href="https://arxiv.org/abs/2601.23064" target="_blank" rel="noopener" class="pub-link">arXiv</a>
+          <a href="https://harikrishnagadi.github.io/iclr-website/" target="_blank" rel="noopener">Site</a>
+          <a href="https://arxiv.org/abs/2601.23064" target="_blank" rel="noopener">arXiv</a>
         </div>
-      </div>
+      </li>
 
-      <div class="pub-row glass reveal">
-        <span class="pub-venue">EMNLP '25</span>
+      <li class="pub-item">
+        <span class="pub-venue">EMNLP 2025</span>
         <div>
           <div class="pub-title">Turnback: Evaluation of GeoSpatial Cognition of Current LLMs</div>
-          <div class="pub-meta"><strong>Co-Author</strong> &middot; Suzhou</div>
+          <div class="pub-meta"><strong>Co-Author</strong> · Suzhou</div>
         </div>
         <div class="pub-links">
-          <a href="https://arxiv.org/abs/2509.18173" target="_blank" rel="noopener" class="pub-link">arXiv</a>
+          <a href="https://arxiv.org/abs/2509.18173" target="_blank" rel="noopener">arXiv</a>
         </div>
-      </div>
+      </li>
 
-      <div class="pub-row glass reveal">
-        <span class="pub-venue">SIGSPATIAL '24</span>
+      <li class="pub-item">
+        <span class="pub-venue">SIGSPATIAL 2024</span>
         <div>
           <div class="pub-title">Road Networks Matching Using Embeddings</div>
-          <div class="pub-meta"><strong>First Author</strong> &middot; Full paper, Atlanta, USA</div>
+          <div class="pub-meta"><strong>First Author</strong> · Full paper, Atlanta</div>
         </div>
         <div class="pub-links">
-          <a href="https://dl.acm.org/doi/epdf/10.1145/3687123.3698283" target="_blank" rel="noopener" class="pub-link">ACM</a>
+          <a href="https://dl.acm.org/doi/epdf/10.1145/3687123.3698283" target="_blank" rel="noopener">ACM</a>
         </div>
-      </div>
+      </li>
 
-      <div class="pub-row glass reveal">
-        <span class="pub-venue">IBPSA '21</span>
+      <li class="pub-item">
+        <span class="pub-venue">IBPSA 2021</span>
         <div>
           <div class="pub-title">Occupant Behaviour Prediction Using Deep Learning and a Variety of Data Sources</div>
-          <div class="pub-meta"><strong>Co-Author</strong> &middot; Building Simulation 2021, Bruges</div>
+          <div class="pub-meta"><strong>Co-Author</strong> · Building Simulation, Bruges</div>
         </div>
         <div class="pub-links">
-          <a href="https://publications.ibpsa.org/conference/paper/?id=bs2021_30345" target="_blank" rel="noopener" class="pub-link">IBPSA</a>
+          <a href="https://publications.ibpsa.org/conference/paper/?id=bs2021_30345" target="_blank" rel="noopener">Paper</a>
         </div>
-      </div>
-    </div>
+      </li>
+    </ul>
   </section>
 
-  <!-- ═══ EXPERIENCE ═══ -->
+  <!-- ── Experience ── -->
   <section id="experience">
-    <div class="sh reveal">
-      <span class="sh-num">03</span>
-      <h2 class="sh-title">Experience</h2>
-      <span class="sh-line"></span>
+    <div class="section-head">
+      <h2>Experience</h2>
     </div>
+    <div class="entry-list">
 
-    <div class="timeline">
-      <div class="exp-item glass reveal">
-        <div>
-          <div class="exp-when">Aug 2026 &mdash; Present</div>
-          <div class="exp-where">Munich, Germany</div>
+      <div class="entry">
+        <div class="entry-time">
+          Aug 2026 &ndash; Present
+          <span class="entry-place">Munich, Germany</span>
         </div>
         <div>
-          <div class="exp-role">Founding ML Engineer</div>
-          <div class="exp-org">studio vaai.</div>
-          <ul class="exp-details">
-            <li>Architected and shipped production AI, 3D Computer Vision, and multimodal agent pipelines (Python/PyTorch) from model adaptation through deployment</li>
-            <li>Built deterministic regression suites, quantitative failure diagnostics, and automated MLOps quality checks for live pipelines</li>
+          <h3 class="entry-role">Founding ML Engineer</h3>
+          <div class="entry-org">studio vaai.</div>
+          <ul class="entry-bullets">
+            <li>Architected and shipped production AI, 3D Computer Vision, and multimodal agent pipelines (Python/PyTorch) from model adaptation through deployment.</li>
+            <li>Built deterministic regression suites, quantitative failure diagnostics, and automated MLOps quality checks for live pipelines.</li>
           </ul>
         </div>
       </div>
 
-      <div class="exp-item glass reveal">
-        <div>
-          <div class="exp-when">Dec 2022 &mdash; Present</div>
-          <div class="exp-where">Munich, Germany</div>
+      <div class="entry">
+        <div class="entry-time">
+          Dec 2022 &ndash; Present
+          <span class="entry-place">Munich, Germany</span>
         </div>
         <div>
-          <div class="exp-role">PhD Researcher</div>
-          <div class="exp-org">Technische Universit&auml;t M&uuml;nchen (TUM)</div>
-          <ul class="exp-details">
-            <li>Built FlexVIO, a C++17 visual-inertial SLAM and global VI-BA solver for Aria smart glasses with stereo tracking, dual-IMU preintegration, online stereo-flex/thermal calibration, and low-light weighting</li>
-            <li>Doctoral research in geometric representation learning, global visual localization (ICLR'26), LLM spatial reasoning (EMNLP'25), and road network matching (SIGSPATIAL'24), conducted jointly with Huawei Munich through Jul 2026</li>
+          <h3 class="entry-role">PhD Researcher</h3>
+          <div class="entry-org">Technische Universit&auml;t M&uuml;nchen (TUM)</div>
+          <ul class="entry-bullets">
+            <li>Built FlexVIO, a C++17 visual-inertial SLAM and global VI-BA solver for Aria smart glasses with stereo tracking, dual-IMU preintegration, online stereo-flex and thermal calibration, and low-light weighting.</li>
+            <li>Doctoral research in geometric representation learning, global visual localization (ICLR'26), LLM spatial reasoning (EMNLP'25), and road network matching (SIGSPATIAL'24), conducted jointly with Huawei Munich through Jul 2026.</li>
           </ul>
         </div>
       </div>
 
-      <div class="exp-item glass reveal">
-        <div>
-          <div class="exp-when">Dec 2022 &mdash; Jul 2026</div>
-          <div class="exp-where">Munich, Germany</div>
+      <div class="entry">
+        <div class="entry-time">
+          Dec 2022 &ndash; Jul 2026
+          <span class="entry-place">Munich, Germany</span>
         </div>
         <div>
-          <div class="exp-role">Industrial PhD</div>
-          <div class="exp-org">Huawei Technologies, Munich Research Centre</div>
-          <ul class="exp-details">
-            <li>First-author papers at ICLR'26 (HierLoc, hyperbolic geolocation over 4.9M images) and ACM SIGSPATIAL'24 (road network matching), plus co-authored LLM geospatial evaluation at EMNLP'25</li>
-            <li>Designed PAgents, a real-time multi-device agentic AI architecture (Sense &rarr; Reason &rarr; Tool &rarr; Act), alongside 3D spatial prototypes (CartoWorld)</li>
-            <li>Built a Rust PostgreSQL extension for spatial/SQL workloads, INT8/W4A16 quantized inference kernels (1.6&times;&ndash;3.1&times; speedup), and operated shared NVIDIA GPU clusters (L40S, RTX 5090/4090, Linux, Docker)</li>
+          <h3 class="entry-role">Industrial PhD</h3>
+          <div class="entry-org">Huawei Technologies, Munich Research Centre</div>
+          <ul class="entry-bullets">
+            <li>First-author papers at ICLR'26 (HierLoc, hyperbolic geolocation over 4.9M images) and ACM SIGSPATIAL'24 (road network matching), plus co-authored LLM geospatial evaluation at EMNLP'25.</li>
+            <li>Designed PAgents, a real-time multi-device agentic AI architecture (Sense &rarr; Reason &rarr; Tool &rarr; Act), alongside 3D spatial prototypes (CartoWorld).</li>
+            <li>Built a Rust PostgreSQL extension for spatial/SQL workloads, INT8/W4A16 quantized inference kernels (1.6&times;&ndash;3.1&times; speedup), and operated shared NVIDIA GPU clusters (L40S, RTX 5090/4090, Linux, Docker).</li>
           </ul>
         </div>
       </div>
 
-      <div class="exp-item glass reveal">
-        <div>
-          <div class="exp-when">Jan 2022 &mdash; Dec 2022</div>
-          <div class="exp-where">Munich, Germany</div>
+      <div class="entry">
+        <div class="entry-time">
+          Jan 2022 &ndash; Dec 2022
+          <span class="entry-place">Munich, Germany</span>
         </div>
         <div>
-          <div class="exp-role">Research Intern / Master's Thesis</div>
-          <div class="exp-org">Huawei Technologies, Munich Research Centre</div>
-          <ul class="exp-details">
-            <li>Benchmarked classical and optimization-based road network conflation and entity matching approaches with reproducible evaluation suites (M.Sc. Thesis grade 1.7)</li>
+          <h3 class="entry-role">Research Intern &amp; Master's Thesis</h3>
+          <div class="entry-org">Huawei Technologies, Munich Research Centre</div>
+          <ul class="entry-bullets">
+            <li>Benchmarked classical and optimization-based road network conflation and entity matching with reproducible evaluation suites (M.Sc. Thesis grade 1.7).</li>
           </ul>
         </div>
       </div>
 
-      <div class="exp-item glass reveal">
-        <div>
-          <div class="exp-when">Feb 2020 &mdash; Dec 2022</div>
-          <div class="exp-where">Munich, Germany</div>
+      <div class="entry">
+        <div class="entry-time">
+          Feb 2020 &ndash; Dec 2022
+          <span class="entry-place">Munich, Germany</span>
         </div>
         <div>
-          <div class="exp-role">Student Research Assistant</div>
-          <div class="exp-org">TU Munich &mdash; Institute of Energy Efficient and Sustainable Design</div>
-          <ul class="exp-details">
-            <li>Deep-learning time-series models for occupant behaviour prediction on multi-sensor building data (IBPSA'21)</li>
-            <li>CityGML LOD2 Rhino plugin development in Python and 3D point cloud processing (CloudCompare, FME)</li>
+          <h3 class="entry-role">Student Research Assistant</h3>
+          <div class="entry-org">TU Munich — Institute of Energy Efficient and Sustainable Design</div>
+          <ul class="entry-bullets">
+            <li>Deep-learning time-series models for occupant behaviour prediction on multi-sensor building data (IBPSA'21).</li>
+            <li>CityGML LOD2 Rhino plugin development in Python and 3D point cloud processing (CloudCompare, FME).</li>
           </ul>
         </div>
       </div>
 
-      <div class="exp-item glass reveal">
-        <div>
-          <div class="exp-when">Dec 2018 &mdash; Sep 2019</div>
-          <div class="exp-where">Hyderabad, India</div>
+      <div class="entry">
+        <div class="entry-time">
+          Dec 2018 &ndash; Sep 2019
+          <span class="entry-place">Hyderabad, India</span>
         </div>
         <div>
-          <div class="exp-role">GIS Data Analyst &amp; Developer</div>
-          <div class="exp-org">StanPlus Technologies Pvt Ltd</div>
-          <ul class="exp-details">
-            <li>Full-stack GIS web application (JavaScript, Node.js, PostGIS, GDAL)</li>
+          <h3 class="entry-role">GIS Data Analyst &amp; Developer</h3>
+          <div class="entry-org">StanPlus Technologies Pvt Ltd</div>
+          <ul class="entry-bullets">
+            <li>Full-stack GIS web application (JavaScript, Node.js, PostGIS, GDAL).</li>
           </ul>
         </div>
       </div>
 
-      <div class="exp-item glass reveal">
-        <div>
-          <div class="exp-when">May 2018 &mdash; Jun 2018</div>
-          <div class="exp-where">Vijayawada, India</div>
+      <div class="entry">
+        <div class="entry-time">
+          May 2018 &ndash; Jun 2018
+          <span class="entry-place">Vijayawada, India</span>
         </div>
         <div>
-          <div class="exp-role">React Native &amp; GIS Developer</div>
-          <div class="exp-org">Andhra Pradesh Space Application Centre</div>
-          <ul class="exp-details">
-            <li>Android GIS app (React Native) and backend (Node.js, PostGIS)</li>
+          <h3 class="entry-role">React Native &amp; GIS Developer</h3>
+          <div class="entry-org">Andhra Pradesh Space Application Centre</div>
+          <ul class="entry-bullets">
+            <li>Android GIS mobile application (React Native) and PostGIS backend (Node.js).</li>
           </ul>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- ═══ EDUCATION ═══ -->
+  <!-- ── Education & Skills ── -->
   <section id="education">
-    <div class="sh reveal">
-      <span class="sh-num">04</span>
-      <h2 class="sh-title">Education</h2>
-      <span class="sh-line"></span>
+    <div class="section-head">
+      <h2>Education</h2>
     </div>
+    <div class="entry-list">
 
-    <div class="timeline">
-      <div class="edu-row glass reveal">
-        <div class="edu-period">Dec 2022 &mdash; Present</div>
+      <div class="entry">
+        <div class="entry-time">Dec 2022 &ndash; Present</div>
         <div>
-          <div class="edu-degree">PhD (ongoing)</div>
-          <div class="edu-school">Technische Universit&auml;t M&uuml;nchen (TUM)</div>
-          <div class="edu-thesis-block">
-            <div class="edu-thesis-label">Research Focus</div>
-            <div class="edu-thesis-text">Visual-Inertial SLAM &middot; 3D Computer Vision &middot; Geometric Representation Learning &middot; Spatial &amp; Agentic AI</div>
-          </div>
+          <h3 class="entry-role">PhD (ongoing)</h3>
+          <div class="entry-org">Technische Universit&auml;t M&uuml;nchen (TUM)</div>
+          <p class="entry-note">Visual-Inertial SLAM, 3D Computer Vision, Geometric Representation Learning, Spatial &amp; Agentic AI.</p>
         </div>
       </div>
 
-      <div class="edu-row glass reveal">
-        <div class="edu-period">Sep 2019 &mdash; Jul 2022</div>
+      <div class="entry">
+        <div class="entry-time">Sep 2019 &ndash; Jul 2022</div>
         <div>
-          <div class="edu-degree">M.Sc. Geodesy &amp; Geoinformation</div>
-          <div class="edu-school">Technische Universit&auml;t M&uuml;nchen (TUM)</div>
-          <div class="edu-courses">
-            Deep CNNs &middot; Kalman Filter &middot; Optimisation Theory &middot; GNSS &middot;
-            Signal Analysis &middot; Image Processing &middot; Machine Learning &middot; Photogrammetry
-          </div>
-          <div class="edu-thesis-block">
-            <div class="edu-thesis-label">Master's Thesis</div>
-            <div class="edu-thesis-text">Road Network Conflation: State-of-the-Art Methods Evaluation</div>
-          </div>
+          <h3 class="entry-role">M.Sc. Geodesy &amp; Geoinformation</h3>
+          <div class="entry-org">Technische Universit&auml;t M&uuml;nchen (TUM)</div>
+          <p class="entry-note">Thesis: Road Network Conflation — State-of-the-Art Methods Evaluation.</p>
+          <p class="entry-note">Deep CNNs, Kalman Filter, Optimisation Theory, GNSS, Signal Analysis, Image Processing, Machine Learning, Photogrammetry.</p>
         </div>
       </div>
 
-      <div class="edu-row glass reveal">
-        <div class="edu-period">Jun 2015 &mdash; Apr 2019</div>
+      <div class="entry">
+        <div class="entry-time">Jun 2015 &ndash; Apr 2019</div>
         <div>
-          <div class="edu-degree">B.Tech. Geoinformatics</div>
-          <div class="edu-school">Andhra University</div>
-          <div class="edu-courses">
-            GIS &middot; Remote Sensing &middot; ML &middot; AI Theory &middot; Web Dev &middot;
-            DBMS &middot; Cartography &middot; Java &middot; C++ &middot; Python
-          </div>
-          <div class="edu-thesis-block">
-            <div class="edu-thesis-label">Capstone Project</div>
-            <div class="edu-thesis-text">Real-time traffic analysis via YOLO transfer learning</div>
-          </div>
+          <h3 class="entry-role">B.Tech. Geoinformatics</h3>
+          <div class="entry-org">Andhra University</div>
+          <p class="entry-note">Project: Real-time traffic analysis via YOLO transfer learning.</p>
+          <p class="entry-note">GIS, Remote Sensing, Machine Learning, AI Theory, Web Development, DBMS, Cartography, Java, C++, Python.</p>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- ═══ SKILLS ═══ -->
   <section id="skills">
-    <div class="sh reveal">
-      <span class="sh-num">05</span>
-      <h2 class="sh-title">Skills &amp; Languages</h2>
-      <span class="sh-line"></span>
+    <div class="section-head">
+      <h2>Technical Focus</h2>
     </div>
-
-    <div class="skills-layout reveal">
-      <div class="sk-group glass">
-        <div class="sk-label">SLAM, CV &amp; Spatial AI</div>
-        <div class="sk-list">
-          <span class="sk-item">Visual-Inertial SLAM</span>
-          <span class="sk-item">3D Computer Vision</span>
-          <span class="sk-item">Sensor Fusion &amp; SE(3)</span>
-          <span class="sk-item">Visual Localization</span>
-          <span class="sk-item">World Models</span>
-          <span class="sk-item">Hyperbolic ML</span>
-          <span class="sk-item">Point Clouds</span>
-          <span class="sk-item">OpenCV / Eigen</span>
-        </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>SLAM, Computer Vision &amp; Spatial AI</h3>
+        <p>Visual-Inertial SLAM, 3D Computer Vision, Sensor Fusion &amp; SE(3), Visual Localization, World Models, Hyperbolic ML, Point Clouds, OpenCV, Eigen</p>
       </div>
-
-      <div class="sk-group glass">
-        <div class="sk-label">AI, LLMs &amp; Production ML</div>
-        <div class="sk-list">
-          <span class="sk-item">PyTorch</span>
-          <span class="sk-item">Agentic AI &amp; RAG</span>
-          <span class="sk-item">MCP &amp; Tool Calling</span>
-          <span class="sk-item">LLM Evaluation</span>
-          <span class="sk-item">MLOps &amp; Eval Suites</span>
-          <span class="sk-item">INT8 / W4A16 Edge AI</span>
-          <span class="sk-item">Diffusion / DiT</span>
-        </div>
+      <div class="skill-group">
+        <h3>AI, LLMs &amp; Production ML</h3>
+        <p>PyTorch, Agentic AI &amp; RAG, MCP &amp; Tool Calling, LLM Evaluation, MLOps &amp; Eval Suites, INT8 / W4A16 Edge Quantization, Diffusion &amp; DiT Inference</p>
       </div>
-
-      <div class="sk-group glass">
-        <div class="sk-label">Languages &amp; Systems</div>
-        <div class="sk-list">
-          <span class="sk-item">Python</span>
-          <span class="sk-item">Modern C++17</span>
-          <span class="sk-item">Rust</span>
-          <span class="sk-item">SQL / PostGIS</span>
-          <span class="sk-item">TypeScript / Node.js</span>
-          <span class="sk-item">CUDA / Metal / AMX</span>
-        </div>
+      <div class="skill-group">
+        <h3>Languages &amp; Systems</h3>
+        <p>Python, Modern C++17, Rust, SQL / PostGIS, TypeScript / Node.js, CUDA, Apple Metal &amp; AMX</p>
       </div>
-
-      <div class="sk-group glass">
-        <div class="sk-label">Infrastructure &amp; Geo</div>
-        <div class="sk-list">
-          <span class="sk-item">NVIDIA GPU Clusters</span>
-          <span class="sk-item">Docker &amp; Linux</span>
-          <span class="sk-item">PostgreSQL Extensions</span>
-          <span class="sk-item">System Architecture</span>
-          <span class="sk-item">GIS / GDAL / GNSS</span>
-        </div>
+      <div class="skill-group">
+        <h3>Infrastructure &amp; Geospatial</h3>
+        <p>NVIDIA GPU Clusters (L40S, RTX 5090/4090), Docker, Linux, PostgreSQL Extensions, System Architecture, GIS, GDAL, GNSS</p>
       </div>
     </div>
 
-    <div class="lang-row reveal" style="margin-top: 1.15rem;">
-      <div class="lang-item glass">
-        <div class="lang-name">English</div>
-        <div class="lang-lvl">C1 &middot; Advanced</div>
-      </div>
-      <div class="lang-item glass">
-        <div class="lang-name">German</div>
-        <div class="lang-lvl">B2 &middot; Upper Intermediate</div>
-      </div>
-      <div class="lang-item glass">
-        <div class="lang-name">Telugu</div>
-        <div class="lang-lvl">Native</div>
-      </div>
-      <div class="lang-item glass">
-        <div class="lang-name">Hindi</div>
-        <div class="lang-lvl">Native</div>
-      </div>
+    <div class="languages-row">
+      <div class="lang-item"><strong>English</strong> C1</div>
+      <div class="lang-item"><strong>German</strong> B2</div>
+      <div class="lang-item"><strong>Telugu</strong> Native</div>
+      <div class="lang-item"><strong>Hindi</strong> Native</div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <div class="footer-inner">
-    <div class="footer-text">48.1351&deg;N &middot; 11.5820&deg;E &middot; Munich, Germany</div>
-    <div class="footer-links">
-      <a href="mailto:harikrishna.gadi@tum.de">Email</a>
-      <a href="https://github.com/harikrishnagadi" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/hari-krishna-gadi-b75567138/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="Hari_Krishna_Gadi_CV.pdf" download>Download CV</a>
-    </div>
+  <span>Munich, Germany</span>
+  <div class="footer-links">
+    <a href="mailto:harikrishna.gadi@tum.de">Email</a>
+    <a href="https://github.com/harikrishnagadi" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/hari-krishna-gadi-b75567138/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="Hari_Krishna_Gadi_CV.pdf" download>CV (PDF)</a>
   </div>
 </footer>
 
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-  }
-}
-</script>
-<script type="module">
-import * as THREE from 'three';
-
-const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// ═══ THREE.JS SPATIAL AI POINT CLOUD & SLAM TRAJECTORY SCENE ═══
-(function initSpatialScene() {
-  const canvas = document.getElementById('spatial-canvas');
-  if (!canvas) return;
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  } catch (e) {
-    return;
-  }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x06090f, 0.0072);
-
-  const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 600);
-  camera.position.set(0, 6, 78);
-
-  const root = new THREE.Group();
-  scene.add(root);
-
-  // 1. 3D SLAM Landmark Point Cloud (soft terrain / urban clusters)
-  const ptCount = window.innerWidth < 720 ? 900 : 1900;
-  const ptGeo = new THREE.BufferGeometry();
-  const ptPos = new Float32Array(ptCount * 3);
-  const ptCol = new Float32Array(ptCount * 3);
-
-  for (let i = 0; i < ptCount; i++) {
-    const theta = Math.random() * Math.PI * 2;
-    const r = 16 + Math.pow(Math.random(), 0.72) * 145;
-    const x = Math.cos(theta) * r;
-    const z = Math.sin(theta) * r - 35;
-    // Layered elevation bands mimicking LiDAR / 3D reconstruction topography
-    const wave = Math.sin(x * 0.04) * Math.cos(z * 0.04) * 16;
-    const y = wave + (Math.random() - 0.5) * 44;
-
-    ptPos[i * 3] = x;
-    ptPos[i * 3 + 1] = y;
-    ptPos[i * 3 + 2] = z;
-
-    const k = Math.random();
-    if (k > 0.84) {
-      ptCol[i * 3] = 0.94; ptCol[i * 3 + 1] = 0.78; ptCol[i * 3 + 2] = 0.25; // gold
-    } else if (k > 0.62) {
-      ptCol[i * 3] = 0.37; ptCol[i * 3 + 1] = 0.92; ptCol[i * 3 + 2] = 0.83; // cyan
-    } else {
-      ptCol[i * 3] = 0.45; ptCol[i * 3 + 1] = 0.58; ptCol[i * 3 + 2] = 0.82; // slate-blue
-    }
-  }
-  ptGeo.setAttribute('position', new THREE.BufferAttribute(ptPos, 3));
-  ptGeo.setAttribute('color', new THREE.BufferAttribute(ptCol, 3));
-
-  const ptMat = new THREE.PointsMaterial({
-    size: 0.75,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.68,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    sizeAttenuation: true,
-  });
-  const pointCloud = new THREE.Points(ptGeo, ptMat);
-  root.add(pointCloud);
-
-  // 2. Smooth 3D Keyframe Trajectory Ribbon (Lissajous / SLAM loop closure curve)
-  const curvePts = [];
-  for (let i = 0; i <= 140; i++) {
-    const u = (i / 140) * Math.PI * 2;
-    curvePts.push(new THREE.Vector3(
-      Math.cos(u) * 44 + Math.sin(u * 2) * 12,
-      Math.sin(u * 2) * 14 - 4,
-      Math.sin(u) * 34 - 45
-    ));
-  }
-  const curve = new THREE.CatmullRomCurve3(curvePts, true);
-  const trajGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(220));
-  const trajMat = new THREE.LineBasicMaterial({
-    color: 0x5eead4, transparent: true, opacity: 0.26, blending: THREE.AdditiveBlending
-  });
-  const trajLine = new THREE.Line(trajGeo, trajMat);
-  root.add(trajLine);
-
-  // Keyframe pose nodes along the trajectory
-  const kfGeo = new THREE.OctahedronGeometry(0.75, 0);
-  const kfMat = new THREE.MeshBasicMaterial({
-    color: 0xf0c640, wireframe: true, transparent: true, opacity: 0.45
-  });
-  const kfGroup = new THREE.Group();
-  for (let i = 0; i < 18; i++) {
-    const m = new THREE.Mesh(kfGeo, kfMat);
-    m.position.copy(curve.getPoint(i / 18));
-    kfGroup.add(m);
-  }
-  root.add(kfGroup);
-
-  // 3. Subtle Geodesic Hyperbolic Wireframe Sphere in deep background
-  const geoMesh = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(38, 2),
-    new THREE.MeshBasicMaterial({
-      color: 0x60a5fa, wireframe: true, transparent: true, opacity: 0.055
-    })
-  );
-  geoMesh.position.set(28, 6, -95);
-  root.add(geoMesh);
-
-  // Active pose beacon moving along the trajectory
-  const beacon = new THREE.Mesh(
-    new THREE.SphereGeometry(1.15, 16, 16),
-    new THREE.MeshBasicMaterial({ color: 0xf0c640, transparent: true, opacity: 0.9 })
-  );
-  root.add(beacon);
-
-  let targetX = 0, targetY = 0, scrollY = 0;
-  window.addEventListener('pointermove', (e) => {
-    targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-    targetY = (e.clientY / window.innerHeight - 0.5) * 2;
-  }, { passive: true });
-  window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
-
-  const clock = new THREE.Clock();
-  let running = true;
-  document.addEventListener('visibilitychange', () => {
-    running = !document.hidden;
-    if (running) clock.getDelta();
-  });
-
-  function renderFrame() {
-    if (!running) return;
-    const t = prefersReduced ? 0 : clock.getElapsedTime();
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const sNorm = scrollY / maxScroll;
-
-    root.rotation.y = t * 0.032 + sNorm * 0.45;
-    root.rotation.x = Math.sin(t * 0.08) * 0.04;
-    geoMesh.rotation.y = -t * 0.04;
-    geoMesh.rotation.z = t * 0.025;
-
-    const uBeacon = (t * 0.045) % 1;
-    beacon.position.copy(curve.getPointAt(uBeacon));
-
-    camera.position.x += (targetX * 6 - camera.position.x) * 0.035;
-    camera.position.y += (-targetY * 4 + 6 - sNorm * 14 - camera.position.y) * 0.035;
-    camera.position.z = 78 - sNorm * 16;
-    camera.lookAt(0, -sNorm * 8, -32);
-
-    renderer.render(scene, camera);
-  }
-
-  if (prefersReduced) {
-    renderFrame();
-  } else {
-    renderer.setAnimationLoop(renderFrame);
-  }
-})();
-</script>
-
 <script>
-// ═══ GAZE-HOVER SPOTLIGHT ON GLASS CARDS ═══
-document.querySelectorAll('.glass').forEach((card) => {
-  card.addEventListener('pointermove', (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }, { passive: true });
-});
-
-// ═══ MOBILE NAV TOGGLE ═══
+// Mobile navigation toggle
 (function() {
   const toggle = document.getElementById('nav-toggle');
   const links = document.getElementById('nav-links');
@@ -1861,161 +1111,80 @@ document.querySelectorAll('.glass').forEach((card) => {
   });
 })();
 
-// ═══ HERO SHOWREEL CONTROLLER ═══
-(function() {
-  const slides = Array.from(document.querySelectorAll('.reel-slide'));
-  const dots = Array.from(document.querySelectorAll('.reel-dot'));
-  const prevBtn = document.getElementById('reel-prev');
-  const nextBtn = document.getElementById('reel-next');
-  const tagEl = document.getElementById('reel-tag');
-  const titleEl = document.getElementById('reel-title');
-  const jumpEl = document.getElementById('reel-jump');
-  if (!slides.length) return;
-
-  let cur = 0;
-  let timer = null;
-  const DURATION = 6000;
-
-  function showSlide(idx) {
-    idx = (idx + slides.length) % slides.length;
-    slides.forEach((s, i) => {
-      const v = s.querySelector('video');
-      const active = i === idx;
-      s.classList.toggle('active', active);
-      if (v) {
-        if (active) {
-          v.currentTime = 0;
-          v.play().catch(() => {});
-        } else {
-          v.pause();
-        }
-      }
-    });
-    const activeSlide = slides[idx];
-    if (tagEl) tagEl.textContent = activeSlide.dataset.tag || '';
-    if (titleEl) titleEl.textContent = activeSlide.dataset.title || '';
-    if (jumpEl) jumpEl.setAttribute('href', activeSlide.dataset.href || '#projects');
-    dots.forEach((d, i) => {
-      d.classList.remove('active', 'ticking');
-      if (i === idx) {
-        d.classList.add('active');
-        void d.offsetWidth;
-        d.classList.add('ticking');
-      }
-    });
-    cur = idx;
-    clearTimeout(timer);
-    timer = setTimeout(() => showSlide(cur + 1), DURATION);
-  }
-
-  dots.forEach((d) => d.addEventListener('click', () => showSlide(Number(d.dataset.idx))));
-  if (prevBtn) prevBtn.addEventListener('click', () => showSlide(cur - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => showSlide(cur + 1));
-
-  showSlide(0);
-})();
-
-// ═══ PROJECT FILTER TABS ═══
+// Filter projects quietly
 (function() {
   const btns = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('.proj-card');
+  const items = document.querySelectorAll('.work-item, .work-minor');
   btns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
+      const f = btn.dataset.filter;
       btns.forEach((b) => b.classList.toggle('active', b === btn));
-      cards.forEach((c) => {
-        const cats = (c.dataset.cat || '').split(' ');
-        const match = filter === 'all' || cats.includes(filter);
-        c.classList.toggle('hidden', !match);
-        const v = c.querySelector('video');
-        if (v && !match) v.pause();
+      items.forEach((el) => {
+        const cats = (el.dataset.cat || '').split(' ');
+        const show = f === 'all' || cats.includes(f);
+        el.classList.toggle('hidden', !show);
+        const v = el.querySelector('video');
+        if (v && !show) v.pause();
       });
     });
   });
 })();
 
-// ═══ AUTO-PLAY PROJECT LOOPS ON SCROLL + CLICK TOGGLE ═══
+// Auto-play videos on view; click to pause/play
 (function() {
-  const PAUSE_ICON = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
-  const PLAY_ICON = '<svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+  const PLAY = '<svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const frames = document.querySelectorAll('[data-video-card]');
 
-  const mediaCards = document.querySelectorAll('[data-video-card]');
-  mediaCards.forEach((wrap) => {
-    const v = wrap.querySelector('video');
-    const btn = wrap.querySelector('.media-toggle');
+  frames.forEach((frame) => {
+    const v = frame.querySelector('video');
+    const ctrl = frame.querySelector('.media-control');
     if (!v) return;
 
-    function syncIcon() {
-      if (btn) btn.innerHTML = v.paused ? PLAY_ICON : PAUSE_ICON;
+    function sync() {
+      const paused = v.paused;
+      frame.classList.toggle('is-paused', paused);
+      if (ctrl) ctrl.innerHTML = paused ? PLAY : PAUSE;
     }
 
     function toggle() {
       if (v.paused) {
-        wrap.dataset.userPaused = '0';
+        frame.dataset.userPaused = '0';
         v.play().catch(() => {});
       } else {
-        wrap.dataset.userPaused = '1';
+        frame.dataset.userPaused = '1';
         v.pause();
       }
-      syncIcon();
+      sync();
     }
 
-    wrap.addEventListener('click', toggle);
-    wrap.addEventListener('keydown', (e) => {
+    frame.addEventListener('click', toggle);
+    frame.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         toggle();
       }
     });
-    v.addEventListener('play', syncIcon);
-    v.addEventListener('pause', syncIcon);
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+    sync();
   });
 
-  if ('IntersectionObserver' in window) {
+  if (!reduced && 'IntersectionObserver' in window) {
     const obs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const wrap = entry.target;
-        const v = wrap.querySelector('video');
+      entries.forEach((e) => {
+        const frame = e.target;
+        const v = frame.querySelector('video');
         if (!v) return;
-        if (entry.isIntersecting && wrap.dataset.userPaused !== '1') {
+        if (e.isIntersecting && frame.dataset.userPaused !== '1') {
           v.play().catch(() => {});
-        } else if (!entry.isIntersecting) {
+        } else if (!e.isIntersecting) {
           v.pause();
         }
       });
     }, { threshold: 0.25 });
-    mediaCards.forEach((w) => obs.observe(w));
-  }
-})();
-
-// ═══ SCROLL REVEAL & ACTIVE NAV HIGHLIGHT ═══
-(function() {
-  const revEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const ro = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('vis');
-          ro.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    revEls.forEach((el) => ro.observe(el));
-  } else {
-    revEls.forEach((el) => el.classList.add('vis'));
-  }
-
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-  const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if ('IntersectionObserver' in window && sections.length) {
-    const so = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-        }
-      });
-    }, { rootMargin: '-35% 0px -55% 0px' });
-    sections.forEach((s) => so.observe(s));
+    frames.forEach((f) => obs.observe(f));
   }
 })();
 </script>
